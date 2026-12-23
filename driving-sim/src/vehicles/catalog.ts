@@ -1,5 +1,6 @@
 // Which body, wheels, colours and driving position belong to each vehicle, and how its meshes are built.
-// No renderer code in here: a background worker loads this file too.
+// Most bodies come from model files (carfile.ts). What is built in code here is the cargo rickshaw and the
+// interior each driver sees. No renderer code in here: a background worker loads this file too.
 import { BufferAttribute, BufferGeometry } from 'three';
 import { SPECS } from './specs.ts';
 import { buildCar, buildWheel, type Built } from './carkit.ts';
@@ -8,6 +9,7 @@ import type { CockpitDef } from './cockpit.ts';
 import { buildPajero } from './pajero.ts';
 import * as F from './family.ts';
 import { reduce, weld } from './lod.ts';
+import { FILES, loadCar, plain } from './carfile.ts';
 type Wheel = [number, 'alloy6' | 'alloy5' | 'steel' | 'steelHub'];
 const add = (k: F.Kit, wheel: Wheel, paints: number[], paint2 = 0x222222) => ({ build: k.build, wheel, paints, paint2, cockpit: k.ck });
 export const CATALOG: Record<string, { build: (hi: boolean) => Built; wheel: Wheel; paints: number[]; paint2: number; cockpit: CockpitDef }> = {
@@ -30,19 +32,27 @@ export interface Geos { body: G; glass: G; far: [G, G]; farGlass: G; wheel: G[];
 type Raw = { a: [string, Float32Array, number][]; i: Uint32Array | Uint16Array };
 export interface Packed { body: Raw; glass: Raw; far: Raw[]; farGlass: Raw; wheel: Raw[]; doors: { body: Raw; glass: Raw; hinge: number[]; side: number }[]; }
 const pack = (g: G): Raw => ({ a: Object.entries(g.attributes).map(([k, v]: any) => [k, v.array, v.itemSize]), i: g.index!.array as Uint32Array });
-const open = (r: Raw): G => { const g = new BufferGeometry(); for (const [k, v, n] of r.a) g.setAttribute(k, new BufferAttribute(v, n)); g.setIndex(new BufferAttribute(r.i, 1)); return g; };
+const open = (r: Raw): G => { const g = new BufferGeometry(); for (const [k, v, n] of r.a) g.setAttribute(k, new BufferAttribute(v, n)); g.setIndex(new BufferAttribute(r.i, 1)); return plain(g); };
+const rawDoors = (hi: Built) => hi.doors.map((d) => { const b = weld(d.soup.geo()), q = weld(d.glass.geo()); for (const x of [b, q]) x.translate(-d.hinge[0], 0, -d.hinge[2]); return { body: pack(b), glass: pack(q), hinge: d.hinge, side: d.side }; });
 /** Every level of detail of one vehicle as plain arrays. Takes a few hundred milliseconds. */
 export function buildRaw(id: string): Packed {
   const s = SPECS[id], c = CATALOG[id], hi = c.build(true), lo = c.build(false), w = weld(buildWheel(s.tyreR, s.tyreW, c.wheel[0], c.wheel[1], true).geo()), wf = weld(buildWheel(s.tyreR, s.tyreW, c.wheel[0], c.wheel[1], false).geo()), l1 = reduce(weld(lo.body.geo()), 13000);
-  return { body: pack(weld(hi.body.geo())), glass: pack(weld(hi.glass.geo())), far: [pack(l1), pack(reduce(l1, 3200))], farGlass: pack(reduce(weld(lo.glass.geo()), 700)), wheel: [w, reduce(wf, 700), reduce(wf, 160)].map(pack), doors: hi.doors.map((d) => { const b = weld(d.soup.geo()), q = weld(d.glass.geo()); for (const x of [b, q]) x.translate(-d.hinge[0], 0, -d.hinge[2]); return { body: pack(b), glass: pack(q), hinge: d.hinge, side: d.side }; }) };
+  return { body: pack(weld(hi.body.geo())), glass: pack(weld(hi.glass.geo())), far: [pack(l1), pack(reduce(l1, 3200))], farGlass: pack(reduce(weld(lo.glass.geo()), 700)), wheel: [w, reduce(wf, 700), reduce(wf, 160)].map(pack), doors: rawDoors(hi) };
 }
+/** What the driver sees from inside: the body built in code, without the distant versions. */
+export interface Inner { body: G; glass: G; doors: { body: G; glass: G; hinge: number[]; side: number }[]; }
+export function buildInner(id: string): Packed { const hi = CATALOG[id].build(true); return { body: pack(weld(hi.body.geo())), glass: pack(weld(hi.glass.geo())), far: [], farGlass: pack(new BufferGeometry().setIndex([])), wheel: [], doors: rawDoors(hi) }; }
 export const buffers = (p: Packed) => { const o = new Set<ArrayBuffer>(), t = (r: Raw) => { for (const x of r.a) o.add(x[1].buffer as ArrayBuffer); o.add(r.i.buffer as ArrayBuffer); }; [p.body, p.glass, ...p.far, p.farGlass, ...p.wheel, ...p.doors.flatMap((d) => [d.body, d.glass])].forEach(t); return [...o]; };
 const cache = new Map<string, Geos>();
 const keep = (id: string, p: Packed) => { const wheel = p.wheel.map(open), g: Geos = { body: open(p.body), glass: open(p.glass), far: p.far.map(open) as [G, G], farGlass: open(p.farGlass), wheel, wheelL: wheel.map((q) => { const k = q.clone(); k.rotateY(Math.PI); return k; }), doors: p.doors.map((d) => ({ body: open(d.body), glass: open(d.glass), hinge: d.hinge, side: d.side })) }; cache.set(id, g); return g; };
 export const geos = (id: string): Geos => cache.get(id) || keep(id, buildRaw(id));
-/** Builds the whole fleet in background workers while the rest of the game loads; falls back to this thread. */
+/** Runs one build in a background worker, or on this thread where workers are not allowed. */
+const work = (id: string, inner: boolean) => new Promise<Packed>((ok) => { let w: Worker | null = null; const here = () => { w?.terminate(); setTimeout(() => ok(inner ? buildInner(id) : buildRaw(id))); }; try { w = new Worker(new URL('./geo.worker.ts', import.meta.url), { type: 'module' }); w.onmessage = (e) => { w!.terminate(); ok(e.data.p); }; w.onerror = here; w.postMessage({ id, inner }); } catch { here(); } });
+/** Loads the fleet, a few files at a time. A model that cannot be loaded is replaced by the body built in code. */
 export async function loadFleet(ids: string[], done: (f: number) => void) {
-  const todo = ids.filter((i) => !cache.has(i)), n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)); let left = todo.length; const total = left || 1, got = (id: string, p: Packed) => { keep(id, p); done(1 - --left / total); };
-  await Promise.all(Array.from({ length: n }, () => new Promise<void>((end) => { let w: Worker | null = null, cur = ''; const next = () => { cur = todo.shift() || ''; if (cur) w!.postMessage(cur); else { w!.terminate(); end(); } }; const fail = () => { if (cur) todo.push(cur); w?.terminate(); end(); }; try { w = new Worker(new URL('./geo.worker.ts', import.meta.url), { type: 'module' }); w.onmessage = (e) => { got(e.data.id, e.data.p); next(); }; w.onerror = fail; next(); } catch { fail(); } })));
-  while (todo.length) { const id = todo.shift()!; got(id, buildRaw(id)); await new Promise((r) => setTimeout(r)); }
+  const todo = ids.filter((i) => !cache.has(i)), total = todo.length || 1; let left = total;
+  await Promise.all(Array.from({ length: 5 }, async () => { for (let id = todo.shift(); id; id = todo.shift()) { try { if (!FILES.has(id)) throw 0; cache.set(id, await loadCar(id)); } catch (e) { if (e) console.warn('model', id, e); keep(id, await work(id, false)); } done(1 - --left / total); } }));
 }
+const inners = new Map<string, Promise<Inner>>();
+/** The detailed interior of one vehicle, built when somebody sits down in it. */
+export const interior = (id: string) => { let p = inners.get(id); if (!p) { p = work(id, true).then((q) => ({ body: open(q.body), glass: open(q.glass), doors: q.doors.map((d) => ({ body: open(d.body), glass: open(d.glass), hinge: d.hinge, side: d.side })) })); inners.set(id, p); } return p; };
