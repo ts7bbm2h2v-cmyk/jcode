@@ -58,9 +58,9 @@ export class Vehicle {
       ws.mPosition = new J.Vec3(w.x, this.hub + len, w.z); ws.mSuspensionDirection = new J.Vec3(0, -1, 0); ws.mSteeringAxis = new J.Vec3(0, 1, 0); ws.mWheelUp = new J.Vec3(0, 1, 0); ws.mWheelForward = new J.Vec3(0, 0, 1);
       ws.mRadius = s.tyreR; ws.mWidth = s.tyreW; ws.mSuspensionMinLength = len - (s.travel - w.rest); ws.mSuspensionMaxLength = len + w.rest; ws.mSuspensionPreloadLength = Math.max(0, d - w.rest);
       // explicit stiffness: frequency mode sizes the spring from an effective mass that includes roll inertia
-      const load = s.mass * (front ? s.comFront : 1 - s.comFront) / (s.three && front ? 1 : 2), k = load * (2 * Math.PI * hz) ** 2; ws.mSuspensionSpring.mMode = J.ESpringMode_StiffnessAndDamping; ws.mSuspensionSpring.mStiffness = k; ws.mSuspensionSpring.mDamping = 2 * zeta * Math.sqrt(k * load); ws.mInertia = .55 * (s.tyreR * 55) * s.tyreR * s.tyreR; ws.mAngularDamping = .08;
+      const load = s.mass * (front ? s.comFront : 1 - s.comFront) / (s.three && front ? 1 : 2), k = load * (2 * Math.PI * hz) ** 2; ws.mSuspensionSpring.mMode = J.ESpringMode_StiffnessAndDamping; ws.mSuspensionSpring.mStiffness = k; ws.mSuspensionSpring.mDamping = 2 * zeta * Math.sqrt(k * load); ws.mInertia = Math.max(.55 * (s.tyreR * 55), s.dual ? load * (front ? .035 : .045) : 0) * s.tyreR * s.tyreR; ws.mAngularDamping = .08;
       ws.mMaxSteerAngle = w.steer ? s.steerLock * Math.PI / 180 : 0;
-      const total = s.mass * G * s.brakeG * s.tyreR; this.brakeT[i] = ws.mMaxBrakeTorque = s.three ? total * (front ? .42 : .29) : total / 2 * (front ? .72 : .28); ws.mMaxHandBrakeTorque = w.hb ? total * .42 : 0;
+      const total = s.mass * G * s.brakeG * s.tyreR, bf = Math.min(.72, s.comFront + .5 * s.comHeight / s.wheelbase + .04); this.brakeT[i] = ws.mMaxBrakeTorque = s.three ? total * (front ? .42 : .29) : total / 2 * (front ? bf : 1 - bf); ws.mMaxHandBrakeTorque = w.hb ? total * .42 : 0;
       vs.mWheels.push_back(ws);
     });
     const c = new J.WheeledVehicleControllerSettings(), e = c.mEngine; e.mMaxTorque = s.torque * s.efficiency; e.mMinRPM = s.idle; e.mMaxRPM = s.redline; e.mInertia = s.torque * (s.diesel ? .0008 : .0007); e.mAngularDamping = .25;
@@ -100,7 +100,7 @@ export class Vehicle {
       const up = s.idle + (s.shiftUp - s.idle) * (.42 + .58 * Math.max(0, th * 1.25 - .25)), r = rpmIn(this.gear);
       if (this.gear < s.gears.length && r > up) this.shift(1); else if (this.gear > 1 && r < up * .72 && rpmIn(this.gear - 1) < up * .93) this.shift(-1);
     }
-    const g = this.selector === 'D' ? this.gear : this.selector === 'R' ? -1 : 0, cut = this.shiftT > 0; t.Set(this.engineOn && !(this.braking && this.speed < 1.8) ? g : 0, cut ? (s.auto ? .35 : 0) : 1);
+    const g = this.selector === 'D' ? this.gear : this.selector === 'R' ? -1 : 0, cut = this.shiftT > 0; t.Set(this.engineOn && !(this.braking && this.speed < (s.kind && !s.auto ? 7 : 1.8)) ? g : 0, cut ? (s.auto ? .35 : 0) : 1);
     // torque converter (or a slipped clutch) multiplies torque until the driven side catches up
     const r1 = g ? v / s.tyreR * 9.549 * s.final * low * (g > 0 ? s.gears[g - 1] : s.reverse) : 0, stall = s.idle + (s.redline - s.idle) * .34, conv = s.auto ? THREE.MathUtils.lerp(2.15, 1, Math.min(1, r1 / (stall * .9))) : THREE.MathUtils.lerp(1.25, 1, Math.min(1, r1 / (s.idle * 1.6)));
     e.mMaxTorque = s.torque * s.efficiency * conv * (cut ? (s.auto ? .7 : .1) : 1) * (1 - .75 * this.damage.engine); this.rpm = this.engineOn ? Math.max(e.GetCurrentRPM(), th > .05 && r1 < stall ? THREE.MathUtils.lerp(s.idle, stall, th) * (s.auto ? 1 : .8) : 0) : Math.max(0, this.rpm - 2200 * dt);

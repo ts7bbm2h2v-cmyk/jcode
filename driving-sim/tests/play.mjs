@@ -1,6 +1,6 @@
 // Plays the game with real key presses and checks what happened.
 //   node tests/play.mjs            all groups, two at a time
-//   node tests/play.mjs drive      one group: start, menus, drive, steal, police, world, touch, webgpu
+//   node tests/play.mjs drive      one group: start, menus, drive, traffic, steal, police, world, touch, webgpu
 // The dev server must be running (npm run dev), or set URL to a build.
 import { spawn } from 'node:child_process';
 import { open } from './lib.mjs';
@@ -25,6 +25,10 @@ const groups = {
     const t = await G.run(`document.querySelector('.go').click(); const g=K.g,p=g.player; g.o.flow=0; p.teleport(110,62,1.5); g.phys.update(110,62,true); step(4); let ov=0,mv=0,still=0; for(let i=0;i<16;i++){ step(1); for(const c of g.cars.list) if(c.ai){ c.v>.5?mv++:still++; g.cars.near(c.x,c.z,10,o=>{ if(o!==c&&g.cars.gapOBB(c,o)<-.15) ov++; }); } } return {n:g.cars.list.filter(c=>c.ai).length,mv,still,ov,peds:g.peds.list.length}`); ok(`traffic flows (${t.n} drivers, ${t.peds} people)`, t.n >= 6 && t.mv > t.still * 2 && t.ov < 4 && t.peds >= 6, t);
     const r = await G.run(`const g=K.g,p=g.player,c=g.cars.list.filter(c=>c.ai&&!c.locked).sort((a,b)=>a.dist-b.dist)[0]; c.ai.stop=99; step(5); const d=p.door(c,1); p.teleport(d[0],d[1],0); g.phys.update(d[0],d[1],true); step(.3); const pr=g.ui.hud.prompt.textContent,n=g.peds.list.length; tap('KeyF'); step(1.2); const out=g.peds.list.filter(o=>o.keep).length,sub=g.ui.hud.subs.textContent; step(3); return {pr,out,sub,m:me(),w:g.police.wanted,own:c.owned,id:c.id}`); ok('an occupied vehicle can be taken; its driver gets out and protests', /Take it/.test(r.pr) && r.out === 1 && r.sub.length > 4 && r.m.state === 'drive' && r.w >= 1 && r.own, r);
     const h = await G.run(`const g=K.g; const o=g.peds.add(g.player.pos.x+Math.sin(g.player.car.yaw)*9,g.player.pos.z+Math.cos(g.player.car.yaw)*9,0,'stand'); o.cool=99; g.player.car.veh.selector='D'; hold(['KeyW'],3); const m=o.mood; step(9); return {m,after:o.mood,gone:!g.peds.list.includes(o)}`); ok('a person hit by a car is knocked down and gets up', h.m === 'down' && (h.after !== 'down' || h.gone), h);
+  },
+  async traffic(G, ok) {
+    const r = await G.run(`document.querySelector('.go').click(); const g=K.g,p=g.player,C=g.cars; g.o.flow=0; p.teleport(-40,85,0); g.phys.update(-40,85,true); g.police.enabled=false; let worst=0,through=0,ids={}; const seen=new Set(); for(let i=0;i<110;i++){ step(1); for(const c of C.list) if(c.ai){ ids[c.id]=1; if(c.ai.stop<=0&&c.v<.1) worst=Math.max(worst,c.ai.wait); if(Math.hypot(c.x+54,c.z-34)<14) seen.add(c.n); } } return {worst,seen:seen.size,ids:Object.keys(ids)}`);
+    ok(`the busy junction by the mosque never locks up (longest wait ${r.worst.toFixed(0)} s, ${r.seen} vehicles through)`, r.worst < 30 && r.seen >= 8, r); ok(`the traffic is mixed (${r.ids.length} kinds seen)`, r.ids.length >= 6, r.ids);
   },
   async police(G, ok) {
     const r = await G.run(`document.querySelector('.go').click(); const g=K.g,p=g.player,P=g.police; g.o.flow=0; p.enter(g.cars.list[0]); step(7); g.recover(); step(1); P.crime(2); let i=0; for(;i<90&&!P.talking;i++) step(.5); const b=[...document.querySelectorAll('.stop button')].map(x=>x.textContent); return {s:i/2,talk:P.talking,b,w:P.wanted}`); ok('a patrol arrives and starts a conversation', r.talk && r.b.length === 4, r);
