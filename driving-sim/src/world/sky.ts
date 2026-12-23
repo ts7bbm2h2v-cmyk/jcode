@@ -43,7 +43,7 @@ export class Sky {
   private cover = uniform(0);
   load() { return this.kit.load(0); }
   shadows(q: 'low' | 'medium' | 'high' | 'ultra') {
-    const s = this.sun; if (this.csm) { this.csm.dispose?.(); this.csm = null; (s.shadow as any).shadowNode = undefined; } s.castShadow = true; const size = q === 'low' ? 1024 : 2048; s.shadow.mapSize.set(size, size); s.shadow.bias = -.0004; s.shadow.normalBias = .035; const c = s.shadow.camera; c.near = 1; c.far = 700;
+    const s = this.sun; if (this.csm) { this.csm.dispose?.(); this.csm = null; (s.shadow as any).shadowNode = undefined; } s.castShadow = true; s.shadow.camera.layers.enable(1); const size = q === 'low' ? 1024 : 2048; s.shadow.mapSize.set(size, size); s.shadow.bias = -.0004; s.shadow.normalBias = .035; const c = s.shadow.camera; c.near = 1; c.far = 700;
     if (q === 'low') { c.left = c.bottom = -45; c.right = c.top = 45; c.updateProjectionMatrix(); return; }
     this.csm = new CSMShadowNode(s, { cascades: q === 'medium' ? 2 : 3, maxFar: q === 'medium' ? 130 : 240, mode: 'practical', lightMargin: 160 }); this.csm.fade = true; (s.shadow as any).shadowNode = this.csm;
   }

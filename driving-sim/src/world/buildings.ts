@@ -18,7 +18,7 @@ interface Shop { seg: number[]; sign: number; kind: string; }
 
 export class Buildings {
   group = new THREE.Group(); segs = new SegGrid(); private byTile = new Map<string, { b: number[]; w: number[] }>(); private tiles = new Map<string, { lod: number; g: THREE.Group }>(); private mats: THREE.Material[]; private shops = new Map<number, Shop[]>(); gates: number[][] = []; signs: { ar: string; en: string; kind: string }[] = []; wallH: Float32Array; private todo: string[] = []; boxes = new Map<string, number[][]>(); private gateOf = new Map<number, number[]>();
-  world: World; signTex: THREE.CanvasTexture; radius = 260; view = 1400;
+  world: World; signTex: THREE.CanvasTexture; radius = 260; view = 1400; lite = false;
   constructor(world: World) {
     this.world = world; const w = world, T = (x: number, z: number) => { const k = Math.floor(x / TILE) + ',' + Math.floor(z / TILE); let t = this.byTile.get(k); if (!t) this.byTile.set(k, t = { b: [], w: [] }); return t; };
     const key = new Map<string, number>(), sign = (ar: string, en: string, kind: string) => { const k = ar + '|' + en; let i = key.get(k); if (i === undefined) { i = this.signs.length; key.set(k, i); this.signs.push({ ar, en, kind }); } return i; };
@@ -96,7 +96,8 @@ export class Buildings {
   extras: ((t: Tile, key: string, near: boolean) => void)[] = [];
   private make(key: string, lod: number) {
     const s = this.byTile.get(key) || { b: [], w: [] }, t = new Tile(), bx: number[][] = []; for (const b of s.b) this.building(t, b, lod, bx); for (const w of s.w) this.wall(t, w, lod === 0, bx); for (const e of this.extras) e(t, key, lod === 0); if (!this.boxes.has(key)) this.boxes.set(key, bx); const g = new THREE.Group();
-    [t.P, t.B, t.A, t.S, t.V].forEach((q, i) => { if (!q.count) return; const m = new THREE.Mesh(q.build(i === 2 ? (e) => e.setAttribute('lit', new THREE.Float32BufferAttribute(t.lit, 1)) : undefined), this.mats[i]); m.castShadow = i < 2 && lod === 0; m.receiveShadow = lod === 0; m.matrixAutoUpdate = false; g.add(m); }); return g;
+    if (lod && this.lite && t.B.count) { const a = t.P, b = t.B, k = a.count, q = [0.359,0.162,0.095]; a.p = a.p.concat(b.p); a.n = a.n.concat(b.n); a.u = a.u.concat(b.u); a.c = a.c.concat(b.c.map((v, i) => v * q[i % 3])); a.i = a.i.concat(b.i.map((v) => v + k)); t.B = new Geo(); } // phones: distant brick is drawn with the plaster, in brick colour
+    [t.P, t.B, t.A, t.S, t.V].forEach((q, i) => { if (!q.count || lod && this.lite && i > 2) return; const m = new THREE.Mesh(q.build(i === 2 ? (e) => e.setAttribute('lit', new THREE.Float32BufferAttribute(t.lit, 1)) : undefined), this.mats[i]); m.castShadow = i < 2 && lod === 0; m.receiveShadow = lod === 0; m.matrixAutoUpdate = false; g.add(m); }); return g;
   }
   collidersFor(key: string) { if (!this.boxes.has(key)) { const t = new Tile(), bx: number[][] = [], s = this.byTile.get(key); if (s) { for (const b of s.b) this.building(t, b, 1, bx); for (const w of s.w) this.wall(t, w, false, bx); } this.boxes.set(key, bx); } return this.boxes.get(key); }
   /** Nearest work first; `ms` caps the time spent per call. */

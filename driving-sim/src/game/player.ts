@@ -37,6 +37,7 @@ export class Player {
   private place(dt: number) { this.y += (this.w.heightAt(this.x, this.z) - this.y) * Math.min(1, dt ? dt * 14 : 1); const g = this.p.group; g.position.set(this.x, this.y, this.z); g.rotation.set(0, this.yaw, 0); this.p.speed = this.v; if (dt) this.p.update(dt); }
   update(dt: number, inp: Input) {
     if (this.closing) { const q = this.closing; q.t += dt; q.c.m.door(q.i, 1 - sm(q.t / .4)); if (q.t > .4) { this.closing = null; this.onDoor?.(false); } }
+    this.p.setLod(this.state === 'drive' && this.cam !== 'cockpit' ? 1 : 0); // a driver seen through the windows needs less detail
     if (this.state === 'enter' || this.state === 'exit') return this.act(dt, inp);
     if (this.state === 'drive') { const c = this.car!, v = c.veh!, sa = v.steerAngle * (c.spec.three ? 1 : c.spec.steerRatio * .55); const ck = c.m.cockpit!; seatDriver(this.p, driverSeat(c.m), clamp(sa, -2.2, 2.2)); this.p.lean = clamp(v.accel.x * .012, -.1, .1); this.p.lookYaw = clamp(this.cam === 'cockpit' ? 0 : -v.steer * .35 + this.lookYaw * .5, -.9, .9); this.p.lookPitch = 0; this.p.speed = 0; this.p.update(dt); const g = v.manual ? 'M' + v.gear : v.selector === 'D' ? 'D' + v.gear : v.selector; ck.update(c.spec.three ? 0 : sa, v.kmh, v.rpm, v.fuel, v.temp, g, v.odo, v.damage.engine > .5 ? '⚠' : ''); ck.info(c.yaw, this.hour, 24 + 13 * Math.max(0, Math.sin((this.hour - 8.5) / 24 * 6.283 + .25))); if (c.id === 'tuktuk') ck.wheel.rotation.set(0, -v.steerAngle, 0); return; }
     // on foot: move relative to the camera
