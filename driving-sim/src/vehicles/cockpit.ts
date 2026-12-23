@@ -4,7 +4,7 @@ import { float, texture, uniform, uv, userData } from 'three/tsl';
 import { MT, rbox, Soup, spin } from './shell.ts';
 import { vehicleMaterials, type VData } from './materials.ts';
 import type { VehicleSpec } from './specs.ts';
-export interface CockpitDef { wheel: number[]; r: number; tilt: number; dash: number[]; dw: number; dh: number; dt: number; eye: number[]; bars?: boolean; info?: number[]; }
+export interface CockpitDef { wheel: number[]; r: number; tilt: number; dash: number[]; dw: number; dh: number; dt: number; eye: number[]; bars?: boolean; info?: number[]; side?: number[]; mir?: number; }
 function dial(g: CanvasRenderingContext2D, x: number, y: number, r: number, max: number, step: number, label: string, red?: number, div = 1) {
   g.save(); g.translate(x, y); const a = (v: number) => (-225 + 270 * v / max) * Math.PI / 180; g.strokeStyle = '#cfd6dc'; g.fillStyle = '#e9edf0'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r, a(0), a(max)); g.stroke(); if (red) { g.strokeStyle = '#d8301f'; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, r - 5, a(red), a(max)); g.stroke(); } g.strokeStyle = '#e9edf0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${r * .17}px Cairo, sans-serif`;
   for (let v = 0; v <= max + .01; v += step / 2) { const big = Math.round(v / (step / 2)) % 2 === 0, c = Math.cos(a(v)), s = Math.sin(a(v)); g.lineWidth = big ? 4 : 2; g.beginPath(); g.moveTo(c * r * .98, s * r * .98); g.lineTo(c * r * (big ? .84 : .9), s * r * (big ? .84 : .9)); g.stroke(); if (big) g.fillText(String(v / div), c * r * .68, s * r * .68); } g.font = `700 ${r * .13}px Cairo, sans-serif`; g.fillStyle = '#9fb0bb'; g.fillText(label, 0, r * .42); g.restore();

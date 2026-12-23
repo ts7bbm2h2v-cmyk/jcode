@@ -1,5 +1,5 @@
 // Turns the kit's triangle soup into indexed meshes and makes distant versions with meshoptimizer (MIT).
-import * as THREE from 'three/webgpu';
+import * as THREE from 'three';
 import { MeshoptSimplifier as S } from 'meshoptimizer/simplifier';
 export const lodReady = S.ready;
 export function weld(g: THREE.BufferGeometry) {

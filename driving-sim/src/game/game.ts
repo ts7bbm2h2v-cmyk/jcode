@@ -9,7 +9,7 @@ import { Props } from '../world/props.ts';
 import { buildEdge } from '../world/edge.ts';
 import { Street } from '../world/street.ts';
 import { preload, U } from '../core/shared.ts';
-import { CATALOG, geos } from '../vehicles/model.ts';
+import { CATALOG, loadFleet } from '../vehicles/catalog.ts';
 import { SPECS } from '../vehicles/specs.ts';
 import { lodReady } from '../vehicles/lod.ts';
 import { loadPeople, ownLook } from '../people/person.ts';
@@ -46,8 +46,9 @@ export class Game {
     const g = new Game(), s = load(); g.o = { ...DEFAULTS, quality: guessQuality(), ...(s.opts || {}) } as Opts; if (!QUALITY[g.o.quality]) g.o.quality = 'medium'; const url = new URLSearchParams(location.search); if (url.has('q')) g.o.quality = url.get('q') as Opts['quality']; g.q = QUALITY[g.o.quality]; document.documentElement.lang = g.o.lang; document.documentElement.dir = g.o.lang === 'ar' ? 'rtl' : 'ltr';
     const say = (en: string, ar: string) => g.o.lang === 'ar' ? ar : en; progress(.03, say('Loading Kafouri', 'جاري تحميل كافوري'));
     const r = g.renderer = new THREE.WebGPURenderer({ antialias: g.o.quality !== 'low', forceWebGL: url.has('gl'), powerPreference: 'high-performance' }); await r.init(); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.domElement.className = 'view'; document.body.prepend(r.domElement); if (url.has('rt')) r.setRenderTarget(new THREE.RenderTarget(320, 180)); /* test hook: headless WebGPU cannot present to a canvas */ progress(.08);
+    let fleet = 0; const vehicles = loadFleet(Object.keys(CATALOG), (f) => { fleet = f; });
     await Promise.all([preload(TEXTURES), loadPeople(), lodReady, ...[400, 700].flatMap((w) => [document.fonts.load(`${w} 40px Cairo`, 'نور'), document.fonts.load(`${w} 40px Cairo`, 'Noor')])]); progress(.25, say('Reading the map', 'قراءة الخريطة'));
-    await g.buildWorld((f) => progress(.25 + f * .3)); progress(.58, say('Preparing the vehicles', 'تجهيز المركبات')); const ids = Object.keys(CATALOG); for (let i = 0; i < ids.length; i++) { geos(ids[i]); progress(.58 + .22 * (i + 1) / ids.length); await wait(); }
+    await g.buildWorld((f) => progress(.25 + f * .3)); progress(.58, say('Preparing the vehicles', 'تجهيز المركبات')); const tick = setInterval(() => progress(.58 + .22 * fleet), 100); await vehicles; clearInterval(tick);
     progress(.82, say('Filling the streets', 'الناس والحركة')); await g.populate(s.cars || []); progress(.9); g.resize(); addEventListener('resize', () => g.resize()); await g.warm((f) => progress(.9 + f * .1)); g.last = performance.now(); r.setAnimationLoop(() => g.frame()); addEventListener('pagehide', () => g.persist()); document.addEventListener('visibilitychange', () => { g.audio.pause(document.hidden || g.paused); g.last = performance.now(); if (document.hidden) g.persist(); }); (window as any).K = Object.assign((window as any).K || {}, { g, THREE, ready: true }); return g;
   }
 

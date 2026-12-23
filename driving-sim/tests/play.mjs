@@ -4,6 +4,7 @@
 // The dev server must be running (npm run dev), or set URL to a build.
 import { spawn } from 'node:child_process';
 import { open } from './lib.mjs';
+import { SPECS } from '../src/vehicles/specs.ts';
 const groups = {
   async start(G, ok) {
     const s = await G.run(`document.querySelector('.go').click(); step(.5); const g=K.g; return {m:me(), d:Math.hypot(g.player.x-18,g.player.z+53), car:g.cars.list[0].id, cd:Math.hypot(g.cars.list[0].x-g.player.x,g.cars.list[0].z-g.player.z)}`);
@@ -14,7 +15,7 @@ const groups = {
   },
   async drive(G, ok) {
     await G.run(`document.querySelector('.go').click(); const g=K.g; g.o.flow=0; g.o.traffic=0; g.o.people=0; g.police.enabled=false; step(.2); g.cars.remove(g.cars.list[0]); window.TOP={}`);
-    for (const id of ['pajero', 'corolla', 'taxi', 'hilux', 'lc70', 'hiace', 'amjad', 'tuktuk']) {
+    for (const id of (process.env.IDS || Object.keys(SPECS).join()).split(',')) {
       const r = await G.run(`const g=K.g,p=g.player; if(p.car) p.abandon(); for(const c of [...g.cars.list]) g.cars.remove(c); const R=g.world.roads.filter(r=>r.surf===0&&!r.lvl&&r.len>150).sort((a,b)=>b.len-a.len)[0], e=g.world.pointOn(R,8,R.ow?0:R.w/4); p.teleport(e.x+3,e.z,0); g.phys.update(e.x,e.z,true); const c=g.cars.spawn('${id}',0x777777,e.x,e.z,Math.atan2(e.dx,e.dz)); step(.1); p.enter(c); step(6); const st=me().state; const f=[...c.m.group.quaternion].map(v=>+v.toFixed(2)); c.veh.reset(e.x,e.z,Math.atan2(e.dx,e.dz),g.world.heightAt(e.x,e.z)); step(.6); const y0=c.yaw; key('KeyW'); step(5); const a=me().kmh, rpm=c.veh.rpm, gear=c.veh.gear; key('KeyW',false); const x=c.x,z=c.z; key('KeyS'); let t=0; while(c.veh.fwd>.3&&t<8){ step(.05); t+=.05; } const d=Math.hypot(c.x-x,c.z-z); step(1.2); const rev=c.veh.fwd; key('KeyS',false); step(1); const q=c.m.group.quaternion; return {st,a,rpm,gear,d,t,rev,tilt:Math.abs(q.x)+Math.abs(q.z),dy:c.yaw-y0,hud:g.ui.hud.sp.textContent,left:R.len}`);
       const v = r.a / 3.6, g = v * v / 2 / Math.max(r.d, .1) / 9.81; ok(`${id}: ${r.a} km/h after 5 s, stops in ${r.d.toFixed(1)} m (${g.toFixed(2)} g), then reverses`, r.st === 'drive' && r.a > 18 && g > .4 && g < 1.15 && r.rev < -.4 && r.tilt < .15 && Math.abs(r.dy) < .15, r);
     }

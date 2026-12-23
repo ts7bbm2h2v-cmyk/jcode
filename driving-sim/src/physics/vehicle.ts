@@ -36,7 +36,7 @@ export class Vehicle {
     const nose = zf + s.frontOverhang, tail = nose - s.length, bot = s.clearance + .08 - s.comHeight, top = s.height - s.comHeight, belt = bot + (top - bot) * .52, hw = s.width / 2 - .03;
     const I = J.Quat.prototype.sIdentity(), cs = new J.StaticCompoundShapeSettings(); const V = (a: number, b: number, c: number) => new J.Vec3(a, b, c);
     cs.AddShape(V(0, (bot + belt) / 2, (nose + tail) / 2), I, new J.BoxShapeSettings(V(hw, (belt - bot) / 2, s.length / 2 - .04), .04), 0);
-    const cab0 = nose - (s.length > 4.6 ? 1.5 : 1.0) * (s.frontOverhang > .9 && s.height > 1.8 ? .35 : 1), cab1 = tail + (s.id === 'hilux' || s.id === 'lc70' ? 1.7 : .25);
+    const cab0 = nose - (s.length > 4.6 ? 1.5 : 1.0) * (s.frontOverhang > .9 && s.height > 1.8 ? .35 : 1), cab1 = tail + (s.kind === 'pickup' ? 1.7 : .25);
     cs.AddShape(V(0, (belt + top) / 2, (cab0 + cab1) / 2), I, new J.BoxShapeSettings(V(hw - .12, (top - belt) / 2, (cab0 - cab1) / 2), .04), 0);
     // cancel the shape's own centre of mass: the spec says where the mass sits
     const raw = cs.Create().Get(); const c = raw.GetCenterOfMass(); const shape = new J.OffsetCenterOfMassShapeSettings(V(-c.GetX(), -c.GetY(), -c.GetZ()), cs).Create().Get();

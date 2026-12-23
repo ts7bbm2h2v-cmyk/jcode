@@ -3,7 +3,7 @@
 import type { VehicleSpec } from '../vehicles/specs.ts';
 type Ctx = AudioContext;
 interface EngineSnd { src: AudioBufferSourceNode[]; g: GainNode[]; lp: BiquadFilterNode; out: GainNode; pan: StereoPannerNode; ref: number[]; }
-const HORN: Record<string, number[]> = { pajero: [392, 494], corolla: [440, 554], taxi: [415, 523], hilux: [370, 466], lc70: [349, 440], hiace: [330, 415], amjad: [466, 0], tuktuk: [587, 0] };
+const HORN: Record<string, number[]> = { pajero: [392, 494], corolla: [440, 554], taxi: [415, 523], hilux: [370, 466], lc70: [349, 440], hiace: [330, 415], amjad: [466, 0], tuktuk: [587, 0], corolla2: [440, 554], camry: [392, 494], elantra: [430, 540], accent: [466, 587], rio: [466, 587], sunny: [494, 622], alto: [523, 0], lc200: [349, 440], prado: [370, 466], patrol: [330, 415], l200: [370, 466], coaster: [311, 392], dyna: [311, 392], npr: [294, 370], hino: [220, 277], coach: [208, 262], cargotuk: [554, 0] };
 export class Audio {
   c: Ctx | null = null; master!: GainNode; bus: Record<string, GainNode> = {}; vol = { master: .8, engine: .8, world: .8, ui: .6 }; private noise!: AudioBuffer; private eng: EngineSnd | null = null; private engId = ''; private others: { s: EngineSnd; id: string }[] = []; private loops: Record<string, { g: GainNode; f: BiquadFilterNode; s: AudioBufferSourceNode }> = {}; private birdT = 2; private horn: { o: OscillatorNode[]; g: GainNode } | null = null; private bufs = new Map<string, AudioBuffer>(); private muted = true;
   /** Must be called from a click or key press. */
