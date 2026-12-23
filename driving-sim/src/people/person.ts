@@ -5,7 +5,9 @@ import { attribute, float, Fn, fract, mix, normalWorld, positionGeometry, positi
 import { BASE, mulberry } from '../core/shared.ts';
 export interface PersonInfo { id: string; en: string; ar: string; g: string; age: number; h: number; colors: string[]; desc: { en: string; ar: string }; joints: number[][]; lods: { n: number; t: number; lo: number[]; hi: number[]; off: number }[]; }
 export let PEOPLE: PersonInfo[] = []; let BONES: [string, number][] = []; const B: Record<string, number> = {}, bufs = new Map<string, ArrayBuffer>(), geos = new Map<string, THREE.BufferGeometry>();
-export async function loadPeople() { const j = await (await fetch(BASE + 'people/people.json')).json(); PEOPLE = j.people; BONES = j.bones; BONES.forEach((b, i) => B[b[0]] = i); await Promise.all(PEOPLE.map(async (p) => bufs.set(p.id, await (await fetch(BASE + 'people/' + p.id + '.bin')).arrayBuffer()))); }
+/** The build ships models as base64 text (see vite.config.ts), because some hosts do not serve binary files to everyone. */
+async function model(id: string): Promise<ArrayBuffer> { if (!import.meta.env.PROD) return (await fetch(BASE + 'people/' + id + '.bin')).arrayBuffer(); const s = atob(await (await fetch(BASE + 'people/' + id + '.txt')).text()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+export async function loadPeople() { const j = await (await fetch(BASE + 'people/people.json')).json(); PEOPLE = j.people; BONES = j.bones; BONES.forEach((b, i) => B[b[0]] = i); await Promise.all(PEOPLE.map(async (p) => bufs.set(p.id, await model(p.id)))); }
 export const info = (id: string) => PEOPLE.find((p) => p.id === id)!;
 let mat: THREE.MeshStandardNodeMaterial;
 /** One material for every person: colour, slot and pattern come from the "tint" attribute. */
