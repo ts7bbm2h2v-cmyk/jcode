@@ -7,6 +7,7 @@ import { Cockpit, type CockpitDef } from './cockpit.ts';
 import { vdata, vehicleMaterials, type VData } from './materials.ts';
 import { buildPajero } from './pajero.ts';
 import { reduce, weld } from './lod.ts';
+import { plates } from './plates.ts';
 type Wheel = [number, 'alloy6' | 'alloy5' | 'steel' | 'steelHub'];
 export const CATALOG: Record<string, { build: (hi: boolean) => Built; wheel: Wheel; paints: number[]; paint2: number; cockpit: CockpitDef }> = {
   pajero: { build: buildPajero, wheel: [.222, 'alloy6'], paints: [0xE9E7E0, 0x8C9196, 0x1D2126, 0x5A1719, 0x23344C, 0x9B8B6A, 0x2C4034], paint2: 0x8d8778, cockpit: { wheel: [.39, .985, .42], r: .19, tilt: .46, dash: [.39, 1.077, .60], dw: .335, dh: .125, dt: .22, eye: [.39, 1.455, -.17] } },
@@ -26,16 +27,16 @@ export function geos(id: string): Geos {
   g = { body: weld(hi.body.geo()), glass: weld(hi.glass.geo()), far: [l1, reduce(l1, 3200)], farGlass: reduce(weld(lo.glass.geo()), 700), wheel, wheelL: wheel.map(flip), doors: hi.doors.map((d) => { const b = weld(d.soup.geo()), q = weld(d.glass.geo()); for (const x of [b, q]) x.translate(-d.hinge[0], 0, -d.hinge[2]); return { body: b, glass: q, hinge: d.hinge, side: d.side }; }) }; cache.set(id, g); return g;
 }
 export class VehicleModel {
-  group = new THREE.Group(); shell = new THREE.Group(); near = new THREE.Group(); far = new THREE.Group(); wheels: THREE.Group[] = []; doors: THREE.Group[] = []; data: VData; spec: VehicleSpec; id: string; lod = -1; cockpit: Cockpit | null = null; private wm: THREE.Mesh[][] = []; private fm: THREE.Mesh[] = []; driver: THREE.Object3D | null = null;
+  group = new THREE.Group(); shell = new THREE.Group(); near = new THREE.Group(); far = new THREE.Group(); wheels: THREE.Group[] = []; doors: THREE.Group[] = []; data: VData; spec: VehicleSpec; id: string; lod = -1; cockpit: Cockpit | null = null; private wm: THREE.Mesh[][] = []; private fm: THREE.Mesh[] = []; driver: THREE.Object3D | null = null; plate: THREE.Mesh;
   constructor(id: string, paint?: number, dirt = .35) {
     this.id = id; const s = this.spec = SPECS[id], c = CATALOG[id], g = geos(id), [om, gm] = vehicleMaterials(); this.data = vdata(paint ?? c.paints[0], c.paint2, dirt); const mk = (geo: THREE.BufferGeometry, m: THREE.Material, p: THREE.Object3D, sh = true) => { const o = new THREE.Mesh(geo, m); o.userData = this.data as any; o.castShadow = sh && m === om; o.receiveShadow = m === om; if (m === gm) o.renderOrder = 2; p.add(o); return o; };
-    this.shell.position.set(0, -s.comHeight, s.wheelbase * (1 - s.comFront) - s.wheelbase / 2); this.group.add(this.shell); this.shell.add(this.near, this.far); mk(g.body, om, this.near); mk(g.glass, gm, this.near); for (const d of g.doors) { const p = new THREE.Group(); p.position.set(d.hinge[0], 0, d.hinge[2]); mk(d.body, om, p); mk(d.glass, gm, p); p.userData.side = d.side; this.near.add(p); this.doors.push(p); } this.fm = g.far.map((q) => mk(q, om, this.far)); mk(g.farGlass, gm, this.far, false);
+    this.shell.position.set(0, -s.comHeight, s.wheelbase * (1 - s.comFront) - s.wheelbase / 2); this.group.add(this.shell); this.shell.add(this.near, this.far); mk(g.body, om, this.near); mk(g.glass, gm, this.near); for (const d of g.doors) { const p = new THREE.Group(); p.position.set(d.hinge[0], 0, d.hinge[2]); mk(d.body, om, p); mk(d.glass, gm, p); p.userData.side = d.side; this.near.add(p); this.doors.push(p); } this.plate = plates(id, g.body, Math.floor(Math.random() * 1000)); this.shell.add(this.plate); this.fm = g.far.map((q) => mk(q, om, this.far)); mk(g.farGlass, gm, this.far, false);
     const zf = s.wheelbase * (1 - s.comFront), zr = -s.wheelbase * s.comFront, pos = s.three ? [[0, zf], [s.trackR / 2, zr], [-s.trackR / 2, zr]] : [[s.trackF / 2, zf], [-s.trackF / 2, zf], [s.trackR / 2, zr], [-s.trackR / 2, zr]]; for (const [x, z] of pos) { const w = new THREE.Group(), r = new THREE.Group(); w.add(r); this.wm.push((x >= 0 ? g.wheel : g.wheelL).map((q) => mk(q, om, r))); w.position.set(x, s.tyreR - s.comHeight, z); this.group.add(w); this.wheels.push(w); } this.setLod(0);
   }
   /** Steering wheel and live dials: only for the vehicle being driven. */
   addCockpit() { if (!this.cockpit) { this.cockpit = new Cockpit(this.spec, CATALOG[this.id].cockpit, this.data); this.near.add(this.cockpit.group); } return this.cockpit; }
   rest() { this.wheels.forEach((w) => { w.position.y = this.spec.tyreR - this.spec.comHeight; }); }
-  setLod(l: number) { if (l === this.lod) return; this.lod = l; this.near.visible = l === 0; this.far.visible = l > 0; this.fm.forEach((m, i) => { m.visible = l === i + 1; }); for (const w of this.wm) w.forEach((m, i) => { m.visible = l === i; }); }
+  setLod(l: number) { if (l === this.lod) return; this.lod = l; this.near.visible = l === 0; this.far.visible = l > 0; this.plate.visible = l < 2; this.fm.forEach((m, i) => { m.visible = l === i + 1; }); for (const w of this.wm) w.forEach((m, i) => { m.visible = l === i; }); }
   door(i: number, open: number) { const d = this.doors[i]; if (d) d.rotation.y = -d.userData.side * open * 1.12; }
   lamps(o: { head: number; tail: number; brake: number; left: number; right: number; reverse: number; cabin: number }) { this.data.lampA.set(o.head, o.tail, o.left, o.right); this.data.lampB.set(o.reverse, o.cabin, o.tail, Math.max(o.brake, o.tail * .25)); }
 }

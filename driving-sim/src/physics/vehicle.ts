@@ -100,7 +100,7 @@ export class Vehicle {
       const up = s.idle + (s.shiftUp - s.idle) * (.42 + .58 * Math.max(0, th * 1.25 - .25)), r = rpmIn(this.gear);
       if (this.gear < s.gears.length && r > up) this.shift(1); else if (this.gear > 1 && r < up * .72 && rpmIn(this.gear - 1) < up * .93) this.shift(-1);
     }
-    const g = this.selector === 'D' ? this.gear : this.selector === 'R' ? -1 : 0, cut = this.shiftT > 0; t.Set(this.engineOn ? g : 0, cut ? (s.auto ? .35 : 0) : 1);
+    const g = this.selector === 'D' ? this.gear : this.selector === 'R' ? -1 : 0, cut = this.shiftT > 0; t.Set(this.engineOn && !(this.braking && this.speed < 1.8) ? g : 0, cut ? (s.auto ? .35 : 0) : 1);
     // torque converter (or a slipped clutch) multiplies torque until the driven side catches up
     const r1 = g ? v / s.tyreR * 9.549 * s.final * low * (g > 0 ? s.gears[g - 1] : s.reverse) : 0, stall = s.idle + (s.redline - s.idle) * .34, conv = s.auto ? THREE.MathUtils.lerp(2.15, 1, Math.min(1, r1 / (stall * .9))) : THREE.MathUtils.lerp(1.25, 1, Math.min(1, r1 / (s.idle * 1.6)));
     e.mMaxTorque = s.torque * s.efficiency * conv * (cut ? (s.auto ? .7 : .1) : 1) * (1 - .75 * this.damage.engine); this.rpm = this.engineOn ? Math.max(e.GetCurrentRPM(), th > .05 && r1 < stall ? THREE.MathUtils.lerp(s.idle, stall, th) * (s.auto ? 1 : .8) : 0) : Math.max(0, this.rpm - 2200 * dt);
