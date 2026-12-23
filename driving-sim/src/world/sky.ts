@@ -12,7 +12,7 @@ const K: [number, number[], number, number][] = [[-18, [.5, .6, 1], 0, 2.6], [-8
 // photo, its sun elevation, haze towards the sun and away from it (display-linear, measured by tools/skies.py), brightness
 const PHOTO: [string, number | null, number[], number[], number][] = [
   ['low', .9, [.883, .661, .276], [.334, .299, .211], .95], ['late', 5.9, [.90, .84, .56], [.42, .50, .47], .95], ['mid', 20.2, [.80, .82, .77], [.42, .45, .48], .92], ['noon', 49.8, [.57, .67, .76], [.41, .47, .55], .92],
-  ['dusk', null, [.432, .184, .155], [.061, .053, .077], 1], ['dusk', null, [.012, .013, .022], [.010, .011, .019], .055], ['deck', null, [.254, .276, .307], [.216, .229, .255], 1], ['broken', 47.9, [.425, .475, .57], [.30, .32, .38], 1]];
+  ['dusk', null, [.432, .184, .155], [.061, .053, .077], 1], ['dusk', null, [.040, .034, .036], [.034, .030, .035], .15], ['deck', null, [.254, .276, .307], [.216, .229, .255], 1], ['broken', 47.9, [.425, .475, .57], [.30, .32, .38], 1]];
 const LAT = 15.6 * Math.PI / 180, DEC = -11 * Math.PI / 180;
 // three's ACES fit, solved for its input, on the CPU (same curve as acesInverse in the kit)
 const inv = (a: number[]) => new THREE.Matrix3().fromArray(a).invert().elements, AI = inv([.59719, .35458, .04823, .076, .90834, .01566, .0284, .13383, .83777]), AO = inv([1.60475, -.53108, -.07367, -.10208, 1.10813, -.00605, -.00327, -.07276, 1.07602]);
@@ -30,6 +30,7 @@ export class Sky {
       const g = d.mul(170), st = g.floor(), h = hash(st.x.add(st.y.mul(131)).add(st.z.mul(1771)).add(90000)), sf = g.fract().sub(.5).length(), clear = c.gate.mul(float(1).sub(this.cover)); col.addAssign(vec3(.9, .95, 1).mul(step(.9965, h)).mul(smoothstep(.30, .05, sf)).mul(hash(h.mul(7919)).pow(2).mul(1.1).add(.12)).mul(U.night).mul(smoothstep(.05, .5, d.y)).mul(clear));
       const md = max(d.dot(this.moon), 0); col.addAssign(vec3(.95, .93, .85).mul(smoothstep(.99985, .99991, md).mul(1.6).add(pow(md, 900).mul(.12))).mul(U.night).mul(clear));
       col.assign(mix(col, dusty, this.dustK.mul(mix(.42, 1, pow(float(1).sub(up), 5))))); col.assign(mix(col, hz, pow(max(float(1).sub(up.div(this.band)), 0), 1.6)));
+      col.addAssign(vec3(.034, .023, .013).mul(pow(float(1).sub(up), 5)).mul(U.night).mul(c.gate)); // street lamps lighting the dust over the city
       // while the light is being baked: sunlit ground below, and a ragged row of houses for paint and glass to reflect
       const a = atan(d.z, d.x).mul(6.4), id = floor(a), roof = mix(.035, .20, hash(id.add(400))).mul(step(.16, hash(id.add(77)))), house = mix(this.wall, this.wall.mul(.34), step(fract(a).mul(.6).add(hash(id.add(9)).mul(.5)), .42)), baked = mix(mix(col, house, smoothstep(.012, -.004, d.y.sub(roof))), this.ground, smoothstep(.004, -.02, d.y));
       return mix(baked, col, c.gate);
