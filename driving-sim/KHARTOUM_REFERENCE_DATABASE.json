@@ -1,0 +1,1947 @@
+{
+ "origin": {
+  "lat": 15.627,
+  "lon": 32.5608
+ },
+ "classes": [
+  "Verified",
+  "Strongly supported",
+  "Estimated",
+  "Fictionalised"
+ ],
+ "layers": [
+  {
+   "layer": "Building footprints",
+   "count": 11905,
+   "confidence": "Verified/Strongly supported",
+   "source": "https://overturemaps.org (release 2026-12-16.0)"
+  },
+  {
+   "layer": "Building heights",
+   "count": 9451,
+   "confidence": "Strongly supported",
+   "source": "https://sites.research.google/gr/open-buildings/temporal/ (June 2020)",
+   "notes": "Modelled from satellite imagery, June 2020; blurred at edges"
+  },
+  {
+   "layer": "Road lines and one-way directions",
+   "count": 1911,
+   "confidence": "Strongly supported",
+   "source": "https://overturemaps.org (release 2026-12-16.0)"
+  },
+  {
+   "layer": "Road surface where untagged",
+   "confidence": "Estimated"
+  },
+  {
+   "layer": "Trees",
+   "count": 13853,
+   "confidence": "Estimated",
+   "source": "Copernicus Sentinel-2 2020 vegetation index; species and exact spots are invented"
+  },
+  {
+   "layer": "Compound walls, gates, wall colours",
+   "confidence": "Estimated"
+  },
+  {
+   "layer": "Generic trade signs, potholes, unfinished buildings, poles",
+   "confidence": "Fictionalised"
+  }
+ ],
+ "excluded": "Police, military, prison, intelligence and embassy records, and private homes, are left out on purpose.",
+ "records": [
+  {
+   "name": "Al-Noor Islamic Complex",
+   "name_ar": "مجمع النور الإسلامي",
+   "lat": 15.627479,
+   "lon": 32.56094,
+   "street": "unnamed in the source data",
+   "type": "mosque",
+   "confidence": "Verified (location, footprint, height map); Strongly supported (dome and minaret counts); Estimated (minaret positions, colours, facade detail)",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)",
+    "https://sites.research.google/gr/open-buildings/temporal/ (June 2020)",
+    "https://www.trcon.com.tr/projectdetails.asp?id=2 (contractor, read through a search summary)",
+    "https://structurae.net/en/structures/al-noor-mosque"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Contractor lists 4 cone-headed minarets of 48.15 m, main domes of 11.5 m and 10.75 m, 4 quarter spheres of 11.5 m, 22 domes on different levels, and a later 208 m2 dome over the former plaza. Built 2008-2010. No photograph has been checked yet."
+  },
+  {
+   "name": "Maintenance of bridges",
+   "name_ar": "",
+   "lat": 15.623037,
+   "lon": 32.552491,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "المتحدة موتور المحدودة لقطع غيار ا",
+   "lat": 15.634429,
+   "lon": 32.555197,
+   "street": "شارع بحرى الصناعات / Bahri Industries Street",
+   "type": "cars",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.7. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "آفاق لحياة أفضل",
+   "lat": 15.62872,
+   "lon": 32.555301,
+   "street": "unnamed in the source data",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.6. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مستشفى يونيفيرسال",
+   "lat": 15.619014,
+   "lon": 32.555561,
+   "street": "شارع عبد ختم / Obeid Khatim Street",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.51. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ملاعب كوبر لكرة القدم",
+   "lat": 15.622337,
+   "lon": 32.555673,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.68. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Universal Hospital Sudan",
+   "name_ar": "",
+   "lat": 15.619174,
+   "lon": 32.555782,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.97. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Sudanese Islamic Bank",
+   "name_ar": "البنك الإسلامي السوداني",
+   "lat": 15.633971,
+   "lon": 32.556073,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.6. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Kober Grounds",
+   "name_ar": "",
+   "lat": 15.624043,
+   "lon": 32.556346,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.56. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "صيدلية الاحلام الكبرى",
+   "lat": 15.624123,
+   "lon": 32.556371,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.45. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "DAL Excelance Center",
+   "name_ar": "",
+   "lat": 15.639863,
+   "lon": 32.556468,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.63. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "أبو شيبه سوبر ماركت",
+   "lat": 15.621942,
+   "lon": 32.556568,
+   "street": "unnamed in the source data",
+   "type": "market",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.36. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "سينما الوحده",
+   "lat": 15.624439,
+   "lon": 32.556792,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.36. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ثمرات فرش للمديدة",
+   "lat": 15.623626,
+   "lon": 32.556876,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.66. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "villa furniture",
+   "name_ar": "",
+   "lat": 15.640359,
+   "lon": 32.557012,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.62. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Asian Biryani Restaurant",
+   "name_ar": "مطعم آسيا برياني",
+   "lat": 15.623746,
+   "lon": 32.55705,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.73. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "سوق كوبر",
+   "lat": 15.629601,
+   "lon": 32.557176,
+   "street": "unnamed in the source data",
+   "type": "market",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.43. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Kfc (kafory fried chicken)",
+   "name_ar": "",
+   "lat": 15.623214,
+   "lon": 32.557272,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.65. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "الورشة الفنية للصيانة والإصلاح",
+   "lat": 15.634001,
+   "lon": 32.557423,
+   "street": "unnamed in the source data",
+   "type": "cars",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.44. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "الخمائل",
+   "lat": 15.622929,
+   "lon": 32.557494,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "cafe",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.53. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "italy pizza",
+   "name_ar": "",
+   "lat": 15.622932,
+   "lon": 32.557572,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.77. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "جنا الشام",
+   "lat": 15.622453,
+   "lon": 32.557627,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.74. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ثانوية الملك فهد الخاصة",
+   "lat": 15.621985,
+   "lon": 32.557758,
+   "street": "طريق مدرسة الملك فهد / King Fahd School Road",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ليزر الهندسيةللالكترونيات",
+   "lat": 15.62183,
+   "lon": 32.557743,
+   "street": "طريق مدرسة الملك فهد / King Fahd School Road",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.67. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مركز أجياد للتدريب التقني",
+   "lat": 15.632914,
+   "lon": 32.557983,
+   "street": "unnamed in the source data",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.58. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "جامعة الرباط college of languages ",
+   "lat": 15.629462,
+   "lon": 32.558284,
+   "street": "unnamed in the source data",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.64. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ملحمة الرحمة السورية",
+   "lat": 15.625108,
+   "lon": 32.558856,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.4. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Bayumi CNC",
+   "name_ar": "",
+   "lat": 15.640008,
+   "lon": 32.559116,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.52. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Model Turkish Saloon",
+   "name_ar": "",
+   "lat": 15.621136,
+   "lon": 32.559344,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.66. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "amjad store",
+   "name_ar": "",
+   "lat": 15.620886,
+   "lon": 32.559731,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.55. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Kobar Hospital- مصحة كوبر",
+   "lat": 15.631424,
+   "lon": 32.559715,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.69. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "United technology",
+   "name_ar": "",
+   "lat": 15.623454,
+   "lon": 32.559864,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.59. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "AlBaraka Meats لحوم البركة -كافوري",
+   "lat": 15.623954,
+   "lon": 32.559954,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.78. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مصنع تولاي للاثاثات الخشبيه والمعد",
+   "lat": 15.640153,
+   "lon": 32.560028,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.83. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "حسيب كابتشينو",
+   "lat": 15.626388,
+   "lon": 32.560002,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.76. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Stars & Spa Beauty Center",
+   "name_ar": "",
+   "lat": 15.622181,
+   "lon": 32.560189,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.87. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ابن الشام للفلافل",
+   "lat": 15.626363,
+   "lon": 32.56016,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.39. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Magic Eye Wear Center  ماجيك للبصر",
+   "lat": 15.622039,
+   "lon": 32.560228,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.72. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مركز السيسي الطبي",
+   "lat": 15.622178,
+   "lon": 32.560217,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.43. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "CNPC",
+   "name_ar": "",
+   "lat": 15.620439,
+   "lon": 32.560279,
+   "street": "unnamed in the source data",
+   "type": "fuel",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.71. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Burgerz Sudan",
+   "name_ar": "",
+   "lat": 15.625932,
+   "lon": 32.560324,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.72. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "صيدليه الكوباني",
+   "lat": 15.6279,
+   "lon": 32.560295,
+   "street": "unnamed in the source data",
+   "type": "pharmacy",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.47. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "شاورما أنس",
+   "lat": 15.62855,
+   "lon": 32.560391,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.86. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "City Snack &Cafe",
+   "name_ar": "",
+   "lat": 15.626994,
+   "lon": 32.560404,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.76. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Casa Madrid decor home & office fu",
+   "name_ar": "",
+   "lat": 15.639943,
+   "lon": 32.560493,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.69. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مطعم بوابة حلب السياحي",
+   "lat": 15.626467,
+   "lon": 32.560623,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.73. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Golden Frame Studio",
+   "name_ar": "",
+   "lat": 15.624986,
+   "lon": 32.560614,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.48. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Wish",
+   "name_ar": "",
+   "lat": 15.632397,
+   "lon": 32.560735,
+   "street": "unnamed in the source data",
+   "type": "market",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.65. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Waffly",
+   "name_ar": "",
+   "lat": 15.626481,
+   "lon": 32.560805,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.83. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "CANDY",
+   "name_ar": "",
+   "lat": 15.632119,
+   "lon": 32.56085,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.65. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Lemon",
+   "name_ar": "",
+   "lat": 15.626478,
+   "lon": 32.56086,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.71. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Orchida SPA & Beauty",
+   "name_ar": "",
+   "lat": 15.626214,
+   "lon": 32.560894,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.88. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Sena shopping center",
+   "name_ar": "",
+   "lat": 15.626949,
+   "lon": 32.560885,
+   "street": "unnamed in the source data",
+   "type": "mall",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.81. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "شامي ماركت Shami Market",
+   "lat": 15.626338,
+   "lon": 32.560958,
+   "street": "unnamed in the source data",
+   "type": "market",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.65. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "فطورنا",
+   "lat": 15.636317,
+   "lon": 32.561134,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.58. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "واحة كافوري للشقق الفندقيه",
+   "lat": 15.637822,
+   "lon": 32.561631,
+   "street": "شارع الشفاء / Al-Shifa Street",
+   "type": "hotel",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.57. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Kafouri Club",
+   "name_ar": "",
+   "lat": 15.630451,
+   "lon": 32.56178,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.75. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Al Daleh Cafe",
+   "name_ar": "كافيه الدلة",
+   "lat": 15.627461,
+   "lon": 32.56193,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.86. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مسجد العكدابي",
+   "lat": 15.623978,
+   "lon": 32.562068,
+   "street": "unnamed in the source data",
+   "type": "mosque",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.76. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Alchemy Training Center",
+   "name_ar": "",
+   "lat": 15.628302,
+   "lon": 32.562473,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.8. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Icecream",
+   "name_ar": "عادل ايسكريم/الكيلو",
+   "lat": 15.628283,
+   "lon": 32.562575,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.55. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مصنع تولاي للاثاثات الخشبيه والمعد",
+   "lat": 15.637409,
+   "lon": 32.562654,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.84. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Chandelier Digital Marketing Agenc",
+   "name_ar": "",
+   "lat": 15.621843,
+   "lon": 32.563216,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.41. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Mawahib International School",
+   "name_ar": "",
+   "lat": 15.630362,
+   "lon": 32.56341,
+   "street": "unnamed in the source data",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Tiab Ratti",
+   "name_ar": "",
+   "lat": 15.624534,
+   "lon": 32.563766,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.65. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "sheikh hamed bin jaber althani med",
+   "name_ar": "",
+   "lat": 15.640449,
+   "lon": 32.56411,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.43. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Kobar Hospital- مصحة كوبر",
+   "lat": 15.630502,
+   "lon": 32.564681,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.69. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Qahwatna Zaman",
+   "name_ar": "قهوتنا زمان",
+   "lat": 15.636533,
+   "lon": 32.564989,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.51. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مطعم شيكانو",
+   "lat": 15.626677,
+   "lon": 32.565369,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.82. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Burger Joint",
+   "name_ar": "",
+   "lat": 15.626779,
+   "lon": 32.565471,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.68. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Ikhlas TEA",
+   "name_ar": "شاي اخلاص",
+   "lat": 15.625105,
+   "lon": 32.565586,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.37. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Chicano كافوري",
+   "lat": 15.6266,
+   "lon": 32.565692,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.73. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مصنع البيت الراقي للاثاث التركي",
+   "lat": 15.639776,
+   "lon": 32.56575,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.53. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "OverDose Cafe",
+   "name_ar": "",
+   "lat": 15.626669,
+   "lon": 32.566067,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.74. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مكتبه القبس",
+   "lat": 15.637842,
+   "lon": 32.566132,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "معرض وبازار كافوري",
+   "lat": 15.626549,
+   "lon": 32.56637,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.62. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Top Gallery (Kafoory)",
+   "name_ar": "",
+   "lat": 15.626585,
+   "lon": 32.56639,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Crown Dental Center",
+   "name_ar": "",
+   "lat": 15.631175,
+   "lon": 32.56692,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.57. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Sudanese International Academy",
+   "name_ar": "",
+   "lat": 15.623431,
+   "lon": 32.567149,
+   "street": "unnamed in the source data",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.69. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Tayba Ice Cream",
+   "name_ar": "",
+   "lat": 15.62655,
+   "lon": 32.567324,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.64. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مستشفى اسباب التخصصي",
+   "lat": 15.638124,
+   "lon": 32.567607,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.72. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "H&D",
+   "name_ar": "",
+   "lat": 15.626562,
+   "lon": 32.567844,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.59. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "جامع الشيخ علي بن جبر آل ثاني",
+   "lat": 15.638209,
+   "lon": 32.567947,
+   "street": "unnamed in the source data",
+   "type": "mosque",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.76. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "صالة أبو الطيب 2",
+   "lat": 15.631472,
+   "lon": 32.568232,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.37. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Fayrouz",
+   "name_ar": "",
+   "lat": 15.626334,
+   "lon": 32.568341,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.53. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Hala pharma for drugs هلا فارما لل",
+   "lat": 15.630428,
+   "lon": 32.568412,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.59. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Estiknan إستكنان",
+   "lat": 15.62668,
+   "lon": 32.56856,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.9. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "shahbaa café",
+   "name_ar": "",
+   "lat": 15.626798,
+   "lon": 32.56879,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "ديبونيرز فرع كافوري",
+   "lat": 15.626629,
+   "lon": 32.568826,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.72. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Debonairs Pizza",
+   "name_ar": "",
+   "lat": 15.626641,
+   "lon": 32.568838,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.8. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مزنة للفطائر",
+   "lat": 15.635574,
+   "lon": 32.568976,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.42. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "DermaShoul",
+   "name_ar": "",
+   "lat": 15.627046,
+   "lon": 32.569098,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.53. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "shahbaa café",
+   "name_ar": "",
+   "lat": 15.627069,
+   "lon": 32.569176,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.54. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Sanhok",
+   "name_ar": "",
+   "lat": 15.626813,
+   "lon": 32.569275,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.72. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "A1 Dental Center",
+   "name_ar": "",
+   "lat": 15.626469,
+   "lon": 32.569376,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.89. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "خطيب موتورز",
+   "lat": 15.636234,
+   "lon": 32.569802,
+   "street": "unnamed in the source data",
+   "type": "cars",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.82. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "HangOver Cafe",
+   "name_ar": "",
+   "lat": 15.627164,
+   "lon": 32.571962,
+   "street": "unnamed in the source data",
+   "type": "cafe",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.94. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مركز زيد بن ثابت",
+   "lat": 15.622954,
+   "lon": 32.572467,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.63. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "WaveGuide Engineering وييفقايد للأ",
+   "lat": 15.637413,
+   "lon": 32.57372,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.61. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "Al_Shima Dental clinicالشيماء لتجم",
+   "lat": 15.633146,
+   "lon": 32.57391,
+   "street": "unnamed in the source data",
+   "type": "clinic",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.58. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Tesla For Electrical Engineering",
+   "name_ar": "",
+   "lat": 15.638056,
+   "lon": 32.574113,
+   "street": "unnamed in the source data",
+   "type": "office",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.62. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Alzaiem Alazhari University",
+   "name_ar": "",
+   "lat": 15.639882,
+   "lon": 32.574173,
+   "street": "unnamed in the source data",
+   "type": "school",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.45. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مغلق  الإعمار",
+   "lat": 15.63804,
+   "lon": 32.574222,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.63. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Burgashi",
+   "name_ar": "بيرقاشي",
+   "lat": 15.636793,
+   "lon": 32.574345,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.78. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "وكالة الريان العقارية",
+   "lat": 15.626846,
+   "lon": 32.57444,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.62. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "الثـابـت لمواد البناء والتشطيب",
+   "lat": 15.635098,
+   "lon": 32.574444,
+   "street": "شارع الشيخ ادريس ابراهيم / Sheikh Idris Ibrahim Street",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.55. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Metro Supermarket",
+   "name_ar": "",
+   "lat": 15.636181,
+   "lon": 32.574536,
+   "street": "unnamed in the source data",
+   "type": "market",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.74. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "مجمع أطياف الطبي",
+   "lat": 15.628627,
+   "lon": 32.574806,
+   "street": "شارع الشيخ ادريس ابراهيم / Sheikh Idris Ibrahim Street",
+   "type": "clinic",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.89. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "البناء الآمن Safe Construction",
+   "lat": 15.639353,
+   "lon": 32.574894,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.69. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "شركة بروج الاستشارية",
+   "lat": 15.620361,
+   "lon": 32.57527,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.53. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "دكتورة امل للعناية بالبشرة والشعر ",
+   "lat": 15.626456,
+   "lon": 32.576456,
+   "street": "unnamed in the source data",
+   "type": "shop",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.56. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Al Gantara Family Park",
+   "name_ar": "منتزه القنطرة العائلي",
+   "lat": 15.620846,
+   "lon": 32.578025,
+   "street": "شارع الحاج يوسف / Al-Haj Yousif Street",
+   "type": "park",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.85. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "",
+   "name_ar": "شاودومي  Chow Domee",
+   "lat": 15.62105,
+   "lon": 32.581009,
+   "street": "unnamed in the source data",
+   "type": "food",
+   "confidence": "Estimated",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Place record, source confidence 0.57. Building front, colours and opening years are not verified for 2018-2022."
+  },
+  {
+   "name": "Al-Haj Yousif Street",
+   "name_ar": "شارع الحاج يوسف",
+   "lat": 15.620679,
+   "lon": 32.567634,
+   "street": "شارع الحاج يوسف",
+   "type": "road",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "6582 m in the built area. Width, surface wear and markings are estimated."
+  },
+  {
+   "name": "Al-Shifa Street",
+   "name_ar": "شارع الشفاء",
+   "lat": 15.630744,
+   "lon": 32.560719,
+   "street": "شارع الشفاء",
+   "type": "road",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "2197 m in the built area. Width, surface wear and markings are estimated."
+  },
+  {
+   "name": "Sheikh Idris Ibrahim Street",
+   "name_ar": "شارع الشيخ ادريس ابراهيم",
+   "lat": 15.621644,
+   "lon": 32.574668,
+   "street": "شارع الشيخ ادريس ابراهيم",
+   "type": "road",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "1698 m in the built area. Width, surface wear and markings are estimated."
+  },
+  {
+   "name": "Bahri Industries Street",
+   "name_ar": "شارع بحرى الصناعات",
+   "lat": 15.634441,
+   "lon": 32.552829,
+   "street": "شارع بحرى الصناعات",
+   "type": "road",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "1419 m in the built area. Width, surface wear and markings are estimated."
+  },
+  {
+   "name": "Obeid Khatim Street",
+   "name_ar": "شارع عبد ختم",
+   "lat": 15.616182,
+   "lon": 32.55481,
+   "street": "شارع عبد ختم",
+   "type": "road",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "2308 m in the built area. Width, surface wear and markings are estimated."
+  },
+  {
+   "name": "King Fahd School Road",
+   "name_ar": "طريق مدرسة الملك فهد",
+   "lat": 15.621514,
+   "lon": 32.557069,
+   "street": "طريق مدرسة الملك فهد",
+   "type": "road",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "284 m in the built area. Width, surface wear and markings are estimated."
+  },
+  {
+   "name": "Kafouri Block 9",
+   "name_ar": "كافوري مربع ٩",
+   "lat": 15.631582,
+   "lon": 32.5669,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  },
+  {
+   "name": "Kafouri Block 11",
+   "name_ar": "كافوري مربع ١١",
+   "lat": 15.623927,
+   "lon": 32.566611,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  },
+  {
+   "name": "Kafouri Block 14",
+   "name_ar": "كافوري مربع ١٤",
+   "lat": 15.625084,
+   "lon": 32.576116,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  },
+  {
+   "name": "Kafouri Block 12",
+   "name_ar": "كافوري مربع ١٢",
+   "lat": 15.625979,
+   "lon": 32.580482,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  },
+  {
+   "name": "Kafouri Block 8",
+   "name_ar": "كافوري مربع ٨",
+   "lat": 15.635911,
+   "lon": 32.57856,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  },
+  {
+   "name": "Kober",
+   "name_ar": "كوبر",
+   "lat": 15.626196,
+   "lon": 32.555502,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  },
+  {
+   "name": "Industrial Area",
+   "name_ar": "المنطقة الصناعية",
+   "lat": 15.636498,
+   "lon": 32.555502,
+   "street": "",
+   "type": "neighbourhood",
+   "confidence": "Strongly supported",
+   "sources": [
+    "https://overturemaps.org (release 2026-12-16.0)"
+   ],
+   "photographs": [],
+   "period": "2018-2022 baseline",
+   "notes": "Label point only; no official boundary in the source."
+  }
+ ]
+}
