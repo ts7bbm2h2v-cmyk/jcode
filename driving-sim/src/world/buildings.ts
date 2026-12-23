@@ -18,7 +18,7 @@ interface Shop { seg: number[]; sign: number; kind: string; }
 
 export class Buildings {
   group = new THREE.Group(); segs = new SegGrid(); private byTile = new Map<string, { b: number[]; w: number[] }>(); private tiles = new Map<string, { lod: number; g: THREE.Group }>(); private mats: THREE.Material[]; private shops = new Map<number, Shop[]>(); gates: number[][] = []; signs: { ar: string; en: string; kind: string }[] = []; wallH: Float32Array; private todo: string[] = []; boxes = new Map<string, number[][]>(); private gateOf = new Map<number, number[]>();
-  world: World; signTex: THREE.CanvasTexture; radius = 260;
+  world: World; signTex: THREE.CanvasTexture; radius = 260; view = 1400;
   constructor(world: World) {
     this.world = world; const w = world, T = (x: number, z: number) => { const k = Math.floor(x / TILE) + ',' + Math.floor(z / TILE); let t = this.byTile.get(k); if (!t) this.byTile.set(k, t = { b: [], w: [] }); return t; };
     const key = new Map<string, number>(), sign = (ar: string, en: string, kind: string) => { const k = ar + '|' + en; let i = key.get(k); if (i === undefined) { i = this.signs.length; key.set(k, i); this.signs.push({ ar, en, kind }); } return i; };
@@ -103,7 +103,7 @@ export class Buildings {
   update(x: number, z: number, ms = 4) {
     const t0 = performance.now(), D = (k: string) => { const c = k.indexOf(','), a = (+k.slice(0, c) + .5) * TILE - x, b = (+k.slice(c + 1) + .5) * TILE - z; return Math.max(Math.abs(a), Math.abs(b)); };
     if (this.todo.length) { this.todo.sort((a, b) => D(b) - D(a)); while (this.todo.length && performance.now() - t0 < ms) { const k = this.todo.pop(); const lod = D(k) < this.radius ? 0 : 1, g = this.make(k, lod); this.group.add(g); this.tiles.set(k, { lod, g }); } }
-    let n = 0; for (const [k, t] of this.tiles) { const d = D(k); const want = d < this.radius ? 0 : d > this.radius + 60 ? 1 : t.lod; if (want !== t.lod && performance.now() - t0 < ms) { const g = this.make(k, want); this.group.remove(t.g); t.g.children.forEach((m: any) => m.geometry.dispose()); this.group.add(g); t.g = g; t.lod = want; if (++n > 2 && ms < 50) break; } }
+    let n = 0; for (const [k, t] of this.tiles) { const d = D(k); t.g.visible = d < this.view; const want = d < this.radius ? 0 : d > this.radius + 60 ? 1 : t.lod; if (want !== t.lod && performance.now() - t0 < ms) { const g = this.make(k, want); this.group.remove(t.g); t.g.children.forEach((m: any) => m.geometry.dispose()); this.group.add(g); t.g = g; t.lod = want; if (++n > 2 && ms < 50) break; } }
   }
   get pending() { return this.todo.length; }
 }

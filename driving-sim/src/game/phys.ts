@@ -1,0 +1,21 @@
+// Physics world around the player: ground heightfields, walls, trees and poles, moving boxes for traffic.
+import initJolt from 'jolt-physics/wasm-compat';
+import { createHeightfieldRing, createJoltWorld } from '../physics/jolt-world.js';
+import type { World } from '../world/data.ts';
+import type { Buildings } from '../world/buildings.ts';
+export const CH = 32, CELLS = 64, TILE = 128;
+export interface KBody { b: any; id: any; }
+export class Phys {
+  w: any; J: any; ring: any; private tiles = new Map<string, any[]>(); private queue: string[] = []; private trees = new Map<string, number[][]>(); private wd: World; private bld: Buildings; private p: any; private q: any; statics = 0;
+  static async create(wd: World, bld: Buildings, fixed: number[][], poles: { x: number; z: number }[]) { const p = new Phys(); p.J = await initJolt(); p.w = createJoltWorld(p.J); p.wd = wd; p.bld = bld; p.p = new p.J.RVec3(0, 0, 0); p.q = new p.J.Quat(0, 0, 0, 1);
+    p.ring = createHeightfieldRing(p.w, (cx, cz) => { const n = CELLS + 1, h = new Float32Array(n * n), s = CH / CELLS; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) h[j * n + i] = wd.heightAt(cx * CH + i * s, cz * CH + j * s); return { heights: h, cells: CELLS }; }, { chunkSize: CH, radius: 2, keepRadius: 3, buildsPerFrame: 1 });
+    const put = (x: number, z: number, r: number, h: number) => { const k = Math.floor(x / TILE) + ',' + Math.floor(z / TILE); (p.trees.get(k) || p.trees.set(k, []).get(k)!).push([x, z, r, r, h, 0]); }; for (const [x, z, k, s] of wd.trees) if (k !== 2 || s > .8) put(x, z, k === 1 ? .2 : .16 * s, 4); for (const o of poles) put(o.x, o.z, .13, 8); for (const b of fixed) { const k = Math.floor(b[0] / TILE) + ',' + Math.floor(b[1] / TILE); (p.trees.get(k) || p.trees.set(k, []).get(k)!).push(b); } return p; }
+  private build(k: string) { const [a, b] = k.split(',').map(Number), ox = (a + .5) * TILE, oz = (b + .5) * TILE, L = [...(this.bld.collidersFor(k) || []), ...(this.trees.get(k) || [])].map((c) => { const h = c[4], g = this.wd.heightAt(c[0], c[1]); return { x: c[0], z: c[1], y: g + h / 2 - .4, hx: Math.max(.06, c[3]), hy: h / 2 + .4, hz: Math.max(.06, c[2]), rotation: { x: 0, y: Math.sin(c[5] / 2), z: 0, w: Math.cos(c[5] / 2) } }; }); const out: any[] = []; for (let i = 0; i < L.length; i += 220) { const c = this.w.createStaticCompound(L.slice(i, i + 220), ox, oz); if (c) out.push(c); } this.statics += L.length; this.tiles.set(k, out); }
+  /** Keeps ground and walls solid around (x, z). `all` builds everything now (spawn, teleport). */
+  update(x: number, z: number, all = false) { this.ring.update(x, z); if (all) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) this.ring.ensure(x + i * CH, z + j * CH); const need = new Set<string>(), R = 95; for (const dx of [0, -R, R]) for (const dz of [0, -R, R]) need.add(Math.floor((x + dx) / TILE) + ',' + Math.floor((z + dz) / TILE)); let n = all ? 99 : 1; for (const k of need) if (!this.tiles.has(k) && n-- > 0) this.build(k); for (const [k, v] of this.tiles) if (!need.has(k)) { const [a, b] = k.split(',').map(Number); if (Math.max(Math.abs((a + .5) * TILE - x), Math.abs((b + .5) * TILE - z)) > 260) { for (const o of v) this.w.retireBody(o); this.tiles.delete(k); } } this.w.pumpRetired(); }
+  ready(x: number, z: number) { return this.ring.ensure(x, z); }
+  /** A box that pushes others but is moved by code (traffic on its lane, parked cars). */
+  kinematic(hx: number, hy: number, hz: number, x: number, y: number, z: number, yaw: number): KBody { const J = this.J; this.p.Set(x, y, z); this.q.Set(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)); const c = new J.BodyCreationSettings(this.w.boxShape(hx, hy, hz), this.p, this.q, J.EMotionType_Kinematic, this.w.layers.MOVING); c.mFriction = .4; const b = this.w.bodyInterface.CreateBody(c); this.w.bodyInterface.AddBody(b.GetID(), J.EActivation_Activate); J.destroy(c); return { b, id: b.GetID() }; }
+  move(k: KBody, x: number, y: number, z: number, yaw: number, dt: number) { this.p.Set(x, y, z); this.q.Set(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)); this.w.bodyInterface.MoveKinematic(k.id, this.p, this.q, Math.max(dt, 1 / 120)); }
+  drop(k: KBody) { this.w.bodyInterface.RemoveBody(k.id); this.w.bodyInterface.DestroyBody(k.id); }
+}

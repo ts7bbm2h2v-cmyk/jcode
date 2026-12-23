@@ -1,0 +1,17 @@
+// Turns the kit's triangle soup into indexed meshes and makes distant versions with meshoptimizer (MIT).
+import * as THREE from 'three/webgpu';
+import { MeshoptSimplifier as S } from 'meshoptimizer/simplifier';
+export const lodReady = S.ready;
+export function weld(g: THREE.BufferGeometry) {
+  const P = g.getAttribute('position').array as Float32Array, N = g.getAttribute('normal').array as Float32Array, C = g.getAttribute('color').array as Float32Array, B = g.getAttribute('pbr').array as Float32Array, n = P.length / 3, map = new Map<string, number>(), idx = new Uint32Array(n), keep: number[] = [];
+  for (let i = 0; i < n; i++) { const a = i * 3, b = i * 4, k = Math.round(P[a] * 2000) + '_' + Math.round(P[a + 1] * 2000) + '_' + Math.round(P[a + 2] * 2000) + '_' + (Math.round(N[a] * 24) + 30) * 4096 + '_' + (Math.round(N[a + 1] * 24) * 64 + Math.round(N[a + 2] * 24)) + '_' + (C[a] * 7 + C[a + 1] * 13 + C[a + 2] * 29 + B[b] * 3 + B[b + 1] * 5 + B[b + 2] * 17 + B[b + 3] * 31).toFixed(3); let q = map.get(k); if (q === undefined) { q = keep.length; map.set(k, q); keep.push(i); } idx[i] = q; }
+  const out: number[] = []; for (let i = 0; i < n; i += 3) if (idx[i] !== idx[i + 1] && idx[i + 1] !== idx[i + 2] && idx[i] !== idx[i + 2]) out.push(idx[i], idx[i + 1], idx[i + 2]);
+  const pick = (A: Float32Array, s: number) => { const o = new Float32Array(keep.length * s); keep.forEach((i, j) => { for (let k = 0; k < s; k++) o[j * s + k] = A[i * s + k]; }); return o; }; return make(pick(P, 3), pick(N, 3), pick(C, 3), pick(B, 4), Uint32Array.from(out));
+}
+function make(P: Float32Array, N: Float32Array, C: Float32Array, B: Float32Array, I: Uint32Array) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('pbr', new THREE.BufferAttribute(B, 4)); g.setIndex(new THREE.BufferAttribute(P.length / 3 < 65536 ? new Uint16Array(I) : I, 1)); g.computeBoundingSphere(); return g; }
+/** Reduces an indexed kit mesh to about `tris` triangles, keeping colour and lamp boundaries where it can. */
+export function reduce(g: THREE.BufferGeometry, tris: number) {
+  const I = Uint32Array.from(g.index!.array), P = g.getAttribute('position').array as Float32Array, N = g.getAttribute('normal').array as Float32Array, C = g.getAttribute('color').array as Float32Array, B = g.getAttribute('pbr').array as Float32Array, n = P.length / 3; if (I.length <= tris * 3) return g; const A = new Float32Array(n * 8); for (let i = 0; i < n; i++) { A.set([N[i * 3], N[i * 3 + 1], N[i * 3 + 2], C[i * 3], C[i * 3 + 1], C[i * 3 + 2], B[i * 4 + 2] / 8, B[i * 4 + 3] / 4], i * 8); }
+  let [R] = S.simplifyWithAttributes(I, P, 3, A, 8, [.25, .25, .25, .6, .6, .6, .8, .5], null, tris * 3, .05, ['Prune']); if (R.length > tris * 4.2) { const [q] = S.simplifySloppy(R, P, 3, null, tris * 3, .06); if (q.length > tris) R = q; }
+  const m = new Int32Array(n).fill(-1), keep: number[] = [], J = new Uint32Array(R.length); R.forEach((v, i) => { if (m[v] < 0) { m[v] = keep.length; keep.push(v); } J[i] = m[v]; }); const pick = (X: Float32Array, s: number) => { const o = new Float32Array(keep.length * s); keep.forEach((i, j) => { for (let k = 0; k < s; k++) o[j * s + k] = X[i * s + k]; }); return o; }; return make(pick(P, 3), pick(N, 3), pick(C, 3), pick(B, 4), J);
+}
