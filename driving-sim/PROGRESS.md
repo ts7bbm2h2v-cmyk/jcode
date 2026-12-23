@@ -96,5 +96,6 @@ The Pajero's 0–60 is probably quicker than the real diesel. It has not been tu
 
 1. Play it on a real computer and phone; tune quality from measured frame rates.
 2. Check more streets and buildings against photographs.
-3. Give the 17 newer vehicles their own dashboards and opening doors.
-4. Extend the map: Kober and Bahri centre, then the bridges and Khartoum.
+3. Check the Pajero's shape against photographs (Wikimedia was refusing requests on 2026-12-23).
+4. Give the 17 newer vehicles their own dashboards and opening doors.
+5. Extend the map: Kober and Bahri centre, then the bridges and Khartoum.
