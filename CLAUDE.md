@@ -8,7 +8,8 @@ driving-simulator work**; ignore it, and the game skills, for jcode work.
 
 - Architecture, versions, known defects and roadmap: `docs/DRIVING_SIMULATOR.md`. Read it
   before the first simulator change of a session.
-- Game code goes in `driving-sim/` (not created yet), never in the Rust crates.
+- Game code is in `driving-sim/`, never in the Rust crates. Its state, tests and known gaps are in
+  `driving-sim/PROGRESS.md`: read it first and keep it true.
 - Skills live in `.claude/skills/`, pinned by `skills-lock.json`. Do not edit them in place:
   copy a kit's `scripts/` into the game and patch the copy.
 

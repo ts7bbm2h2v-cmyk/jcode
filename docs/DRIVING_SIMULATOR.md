@@ -1,6 +1,8 @@
 # Driving simulator: architecture and roadmap
 
-Status: skills installed and checked, no game code yet. Checked 2026-12-23.
+Status: first playable version in [`driving-sim/`](../driving-sim/), covering Kafouri. What works, what is
+estimated and what is missing is in [`driving-sim/PROGRESS.md`](../driving-sim/PROGRESS.md). The text below is the
+original plan and the skill checks behind it, from 2026-12-23.
 Skill routing and conflict rules are in [`CLAUDE.md`](../CLAUDE.md).
 
 ## Selected stack

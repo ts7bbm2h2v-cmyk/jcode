@@ -1,5 +1,6 @@
-// Physical data per vehicle. SI units. Published figures where they were found; the rest are
-// engineering estimates for that class of vehicle (see docs/VEHICLES.md for which is which).
+// Physical data per vehicle, in SI units. Size, mass, wheelbase, tyre and engine figures are typical published
+// values for the named generation; only the Pajero's were checked against a data sheet. Centre of mass, springs,
+// damping, grip and drag area are engineering estimates.
 export interface VehicleSpec {
   id: string; en: string; ar: string;
   mass: number; length: number; width: number; height: number; wheelbase: number; trackF: number; trackR: number;
