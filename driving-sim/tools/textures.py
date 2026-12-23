@@ -1,4 +1,5 @@
-"""Original procedural textures for the game (tileable PBR sets, facade atlas, foliage atlas)."""
+"""Original procedural textures: breakup noise, the drawing under the facade atlas (finished with photographs by
+photo_textures.py) and the foliage atlas."""
 import json, math, sys
 from pathlib import Path
 import numpy as np
@@ -26,29 +27,8 @@ def save(name, a, q=88):
 mix = lambda a, b, t: a + (b - a) * np.clip(t, 0, 1)[..., None]
 C = lambda *v: np.array(v) / 255.
 
-def ground():
-    n = 1024
-    # asphalt: exposed aggregate, sun-bleached binder, fine cracks. Covers 3 m.
-    d1, d2, ix = cells(n, 9000, 1); tone = np.random.default_rng(2).random(9000)[ix]; stone = np.clip(1 - d1 / 6.5, 0, 1); h = stone * .7 + fbm(n, 1.2, 60, seed=3) * .12
-    a = mix(np.full((n, n, 3), C(74, 71, 68)), C(142, 136, 128), stone * (.25 + .75 * tone)); a *= (1 + .05 * fbm(n, 1.8, 2, 40, 4))[..., None]
-    c1, c2, _ = cells(n, 26, 5); warp = fbm(n, 2.4, 3, 90, 6) * 5; crack = np.clip(1 - np.abs(c2 - c1 + warp) / 2.2, 0, 1) * (fbm(n, 2.5, 1, 8, 8) > .1); 
-    save('asphalt_a.jpg', a); save('asphalt_n.jpg', normal(h - crack * 1.2, 1.5), 90)
-    # sand: Khartoum's pale tan silt and grit with footprints and tyre smears. Covers 4 m.
-    h = fbm(n, 2.2, 3, 200, 11) * .5 + fbm(n, 1.0, 60, 400, 12) * .3; g1, _, gi = cells(n, 700, 13); peb = np.clip(1 - g1 / (2 + 4 * np.random.default_rng(3).random(700)[gi]), 0, 1); h2 = h + peb * 2.2
-    a = mix(np.full((n, n, 3), C(196, 162, 122)), C(170, 134, 97), .5 + h * .35); a = mix(a, C(214, 186, 150), fbm(n, 2, 2, 30, 14) * .4); a = mix(a, C(150, 128, 108), peb * .8)
-    save('sand_a.jpg', a); save('sand_n.jpg', normal(h2, 1.1), 90)
-    # interlock paving, 2 m
-    y, x = np.mgrid[0:n, 0:n]; bw, bh = n // 10, n // 20; row = y // bh; xx = (x + (row % 2) * bw // 2) % n; col = xx // bw; e = np.minimum(np.minimum(xx % bw, bw - xx % bw), np.minimum(y % bh, bh - y % bh))
-    t = np.random.default_rng(5).random((20, 11))[row % 20, col % 11]; h = np.clip(e / 5, 0, 1) + fbm(n, 1.5, 30, seed=16) * .04
-    a = mix(np.full((n, n, 3), C(168, 150, 130)), C(150, 92, 74), (t > .72) * .8); a *= (.9 + .2 * t + .05 * fbm(n, 1.6, 2, seed=17))[..., None]; a = mix(a, C(190, 160, 124), 1 - np.clip(e / 6, 0, 1)); save('paving_a.jpg', a); save('paving_n.jpg', normal(h, 2.5), 90)
-    # plaster: trowel marks and pitting; r = tone, g = grime, b = height. Covers 3 m
-    h = fbm(n, 2.4, 4, 120, 21) * .5 + fbm(n, 1, 100, seed=22) * .16; save('plaster_n.jpg', normal(h, 1.1), 90)
-    # brick, 2 m x 2 m: Sudanese fired red brick, uneven, thick mortar
-    bw, bh = n / 9, n / 26; row = (y / bh).astype(int); wob = fbm(n, 2.5, 3, 60, 23) * 1.5; xx = (x + wob + (row % 2) * bw / 2) % n; yy = (y + wob) % n; row = (yy / bh).astype(int); xx = (x + wob + (row % 2) * bw / 2) % n; col = (xx / bw).astype(int)
-    e = np.minimum(np.minimum(xx % bw, bw - xx % bw), np.minimum(yy % bh, bh - yy % bh)); t = np.random.default_rng(6).random((27, 10))[row % 26, col % 9]; m = np.clip((e - 3) / 3, 0, 1)
-    b = mix(np.broadcast_to(C(138, 74, 52), (n, n, 3)), C(178, 108, 76), t); b = b * (1 + .1 * fbm(n, 1.4, 20, seed=24))[..., None]; a = mix(np.broadcast_to(C(176, 160, 140), (n, n, 3)) * (1 + .06 * fbm(n, 1.4, 20, seed=25))[..., None], b, m)
-    save('brick_a.jpg', a); save('brick_n.jpg', normal(m + fbm(n, 1.3, 30, seed=26) * .12, 2.2), 90)
-    # packed noise for breakup: r soft, g medium, b fine, a unused
+def noise():
+    # r soft, g medium, b fine
     N = 512; z = np.stack([fbm(N, 2.6, 1, 20, 31), fbm(N, 2.0, 4, 90, 32), fbm(N, 1.0, 20, seed=33)], -1); save('noise.png', z * .19 + .5)
 
 # ------------------------------------------------------------------------------------------------ facades
@@ -68,10 +48,10 @@ class Sheet:
         p = [(s.ox + x, s.oy + y) for x, y in p]
         for d, f in zip(s.d, (col, z, (rough, metal, tint))): d.line(p, fill=f, width=w, joint='curve')
 
-CELL = 512; cellmap = {}
+CELL = 512; ROWS = 5; cellmap = {}
 def facade():
-    S = Sheet(4096, 4096); r = np.random.default_rng(9)
-    def cell(name, cx, cy, w=1, h=1): S.ox, S.oy = cx * CELL, cy * CELL; cellmap[name] = [cx / 8, 1 - (cy + h) / 8, w / 8, h / 8]
+    S = Sheet(8 * CELL, ROWS * CELL); r = np.random.default_rng(9)
+    def cell(name, cx, cy, w=1, h=1): S.ox, S.oy = cx * CELL, cy * CELL; cellmap[name] = [cx / 8, 1 - (cy + h) / ROWS, w / 8, h / ROWS]
     def glass(x0, y0, x1, y1, base, curtain=None):
         S.rect(x0, y0, x1, y1, base, -14, 18, 0)
         if curtain:
@@ -192,10 +172,7 @@ def facade():
     for k in range(60, 440, 18): S.line([(60, k), (440, k)], 4, (206, 204, 196), 4, 150)
     cell('balus', 7, 3); S.rect(0, 0, 512, 512, (240, 234, 222), 0, 200, 0, 255); 
     for k in range(20, 512, 64): S.rect(k + 26, 60, k + 58, 460, (70, 62, 54), -18, 230)
-    # half resolution, normals from height, gutter-safe because cells fill edge to edge
-    c = np.asarray(S.c.resize((2048, 2048), Image.LANCZOS), float) / 255; o = np.asarray(S.o.resize((2048, 2048), Image.BOX), float) / 255; z = np.asarray(S.z.filter(ImageFilter.GaussianBlur(1.2)) if False else S.z.resize((2048, 2048), Image.BOX))
-    g = fbm(2048, 2.0, 3, 300, 41); c = c * (1 + .035 * g)[..., None]
-    save('facade_a.jpg', c, 90); save('facade_n.jpg', normal(z, .22), 92); save('facade_o.jpg', o, 90)
+    return S
 
 # ------------------------------------------------------------------------------------------------ foliage
 def foliage():
@@ -240,6 +217,6 @@ def foliage():
     blur = Image.fromarray((a[..., :3] * al).astype('u1')).filter(ImageFilter.GaussianBlur(8)); bw = Image.fromarray((al[..., 0] * 255).astype('u1')).filter(ImageFilter.GaussianBlur(8)); b = np.asarray(blur, float) / np.maximum(np.asarray(bw, float)[..., None] / 255, .02)
     rgb = np.where(al > .5, a[..., :3], np.clip(b, 0, 255)); Image.fromarray(np.dstack([rgb, a[..., 3]]).astype('u1')).resize((1024, 1024), Image.LANCZOS).save(OUT / 'foliage.webp', quality=88, method=5)
 
-for f in (ground, facade, foliage):
-    if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]: f(); print(f.__name__)
-if cellmap: (OUT.parent.parent / 'src/world').mkdir(parents=True, exist_ok=True); (OUT.parent.parent / 'src/world/cells.json').write_text(json.dumps(cellmap))
+if __name__ == '__main__':
+    for f in (noise, foliage):
+        if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]: f(); print(f.__name__)
