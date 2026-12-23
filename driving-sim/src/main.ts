@@ -3,6 +3,7 @@ import '@fontsource/cairo/arabic-700.css';
 import '@fontsource/cairo/latin-400.css';
 import '@fontsource/cairo/latin-700.css';
 import './ui/style.css';
+import './ui/stage.ts';
 import { Game } from './game/game.ts';
 
 const el = document.getElementById('load')!, bar = el.querySelector('i') as HTMLElement, text = el.querySelector('p')!;

@@ -1,0 +1,44 @@
+// On-screen driving controls: arrows under the left thumb, pedals under the right, everything else out of the way.
+// A thumb may slide from one arrow (or pedal) to the other without lifting. The rest of the screen is free for
+// looking around: those touches fall through to the picture (see Input).
+import { at, box } from './stage.ts';
+import { lang, T } from './i18n.ts';
+import type { Act, Input } from '../game/input.ts';
+type El = HTMLElement;
+const P: Record<string, string> = {
+  left: '<path d="M15.5 4 7 12l8.5 8z"/>', right: '<path d="M8.5 4 17 12l-8.5 8z"/>', pause: '<path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/>',
+  camera: '<path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.500a1 1 0 0 1 1-1Zm8 2A3.6 3.6 0 1 0 12 16.700 3.6 3.6 0 0 0 12 9.500Z" fill-rule="evenodd"/>',
+  map: '<path d="m3 6 6-2.200 6 2.200 6-2.200V18l-6 2.200L9 18l-6 2.200zM9 5.500v11M15 7.700v11" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/>',
+  horn: '<path d="M3 9.500h3.500L13 5v14l-6.500-4.500H3zM16 9c1.300 1.700 1.300 4.300 0 6M18.600 6.800c2.600 3 2.600 7.400 0 10.400" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>',
+  hand: '<path d="M12 4.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15ZM10 16V8h2.700a2.500 2.500 0 0 1 0 5H10M3.600 6.200a10 10 0 0 0 0 11.600M20.400 6.200a10 10 0 0 1 0 11.600" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>',
+  exit: '<path d="M6 20V9.500L11 4h8v16zM9 10.500h7M14 14.500h2" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/>',
+  more: '<circle cx="5.500" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.500" cy="12" r="2"/>',
+  lights: '<path d="M10 5.500c-4.500 0-7 3-7 6.500s2.500 6.500 7 6.500c1.500-4 1.500-9 0-13ZM14 7.500l7-1M14.400 12H21M14 16.500l7 1" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>',
+  hazard: '<path d="M12 4 21.500 20h-19zM12 9.500 16.300 17H7.700z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/>', engine: '<path d="M12 4v8M7.500 6.500a7.500 7.500 0 1 0 9 0" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round"/>',
+  recover: '<path d="M5 12a7 7 0 1 1 2.200 5.100M5 17.500v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>', run: '<path d="M4 6.500 9.500 12 4 17.500M11.500 6.500 17 12l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const ico = (n: string) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${P[n]}</svg>`;
+export class Touch {
+  el: El; private q: Record<string, El> = {}; private I: Input; private was = ''; private tray = false; private clears: (() => void)[] = [];
+  constructor(I: Input) {
+    this.I = I; const t = I.touch, ar = lang === 'ar', mk = (c: string, html = '', label = '') => { const e = document.createElement('div'); e.className = c; e.innerHTML = html; if (label) e.setAttribute('aria-label', label); return e; }; const root = this.el = mk('touch'); root.dir = 'ltr';
+    /** A pad split into halves; reports which halves are held. */
+    const pad = (cls: string, kids: El[], set: (on: boolean[]) => void) => { const e = mk('pad ' + cls), who = new Map<number, number>(); e.append(...kids); const push = () => { const on = kids.map((_, i) => [...who.values()].includes(i)); kids.forEach((k, i) => k.classList.toggle('on', on[i])); set(on); }, half = (ev: PointerEvent) => { const x = at(ev.clientX, ev.clientY)[0]; let b = 0, bd = 1e9; kids.forEach((k, i) => { const r = box(k), d = Math.max(r.left - x, x - r.left - r.width); if (d < bd) { bd = d; b = i; } }); return b; };
+      e.onpointerdown = (ev) => { try { e.setPointerCapture(ev.pointerId); } catch { /* synthetic event */ } who.set(ev.pointerId, half(ev)); push(); }; e.onpointermove = (ev) => { if (who.has(ev.pointerId)) { const n = half(ev); if (n !== who.get(ev.pointerId)) { who.set(ev.pointerId, n); push(); } } }; const up = (ev: PointerEvent) => { if (who.delete(ev.pointerId)) push(); }; e.onpointerup = up; e.onpointercancel = up; e.addEventListener('lostpointercapture', up); this.clears.push(() => { who.clear(); push(); }); return e; };
+    const steer = pad('steer', [mk('arw', ico('left'), ar ? 'يسار' : 'Steer left'), mk('arw', ico('right'), ar ? 'يمين' : 'Steer right')], ([l, r]) => { t.steer = (r ? 1 : 0) - (l ? 1 : 0); }), pedals = pad('pedals', [mk('pd br', `<i></i><b>${ar ? 'فرامل' : 'Brake'}</b>`, 'Brake'), mk('pd gas', `<i></i><b>${ar ? 'بنزين' : 'Gas'}</b>`, 'Gas')], ([b, g]) => { t.brake = b ? 1 : 0; t.gas = g ? 1 : 0; });
+    // walking stick: appears where the thumb lands inside its area
+    const kn = mk('kn'), st = mk('stick', '', ar ? 'امشي' : 'Walk'); st.append(kn); let id = -1, ox = 0, oy = 0, R = 1; const mv = (ev: PointerEvent) => { const [x, y] = at(ev.clientX, ev.clientY); let dx = (x - ox) / R, dy = (y - oy) / R; const d = Math.hypot(dx, dy), m = Math.max(1, d); dx /= m; dy /= m; const k = d < .16 ? 0 : 1; t.x = dx * k; t.y = -dy * k; t.run = d > 1.25; kn.style.transform = `translate(${dx * R * .7}px,${dy * R * .7}px)`; }, off = () => { id = -1; t.x = t.y = 0; t.run = false; kn.style.transform = ''; };
+    st.onpointerdown = (ev) => { if (id >= 0) return; id = ev.pointerId; try { st.setPointerCapture(id); } catch { /* synthetic event */ } const r = box(st); R = r.width * .36; ox = r.left + r.width / 2; oy = r.top + r.height / 2; mv(ev); }; st.onpointermove = (ev) => { if (ev.pointerId === id) mv(ev); }; st.onpointerup = st.onpointercancel = (ev) => { if (ev.pointerId === id) off(); }; this.clears.push(off);
+    const btn = (n: string, label: string, down: () => void, up?: () => void, text = false) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tb ' + n; b.setAttribute('aria-label', label); b.innerHTML = ico(n) + (text ? `<span>${label}</span>` : ''); b.onpointerdown = (ev) => { ev.preventDefault(); try { b.setPointerCapture(ev.pointerId); } catch { /* synthetic event */ } b.classList.add('on'); down(); }; const u = () => { b.classList.remove('on'); up?.(); }; b.onpointerup = b.onpointercancel = u; if (up) this.clears.push(u); return b; }, tap = (n: string, label: string, a: Act, text = false) => btn(n, label, () => I.press(a), undefined, text);
+    const top = mk('top'); top.append(tap('camera', T('cam'), 'camera'), tap('map', T('map'), 'map'), tap('pause', T('pausek'), 'pause')); const more = btn('more', ar ? 'المزيد' : 'More', () => { this.tray = !this.tray; this.q.tray.hidden = !this.tray; }); top.prepend(more);
+    const tray = mk('tray'); tray.append(tap('lights', T('lightsk'), 'lights', true), tap('left', ar ? 'إشارة يسار' : 'Signal left', 'left', true), tap('right', ar ? 'إشارة يمين' : 'Signal right', 'right', true), tap('hazard', ar ? 'إشارتين' : 'Hazards', 'hazard', true), tap('engine', T('enginek'), 'engine', true), tap('recover', T('rec'), 'recover', true)); const four = tap('more', T('modek'), 'mode', true); four.classList.add('four'); four.querySelector('svg')!.outerHTML = '<em>4×4</em>'; tray.append(four); tray.hidden = true;
+    const side = mk('side'); side.append(tap('exit', T('getin'), 'use'), btn('horn', T('hornk'), () => I.held.add('horn'), () => I.held.delete('horn')), btn('hand', T('hand'), () => { t.hand = true; }, () => { t.hand = false; })); const acts = mk('acts');
+    Object.assign(this.q, { steer, pedals, stick: st, more, tray, side, acts, four }); root.append(steer, pedals, st, top, tray, side, acts); const clear = () => this.clear(); addEventListener('blur', clear); document.addEventListener('visibilitychange', clear); this.show(false, false, []);
+  }
+  clear() { for (const f of this.clears) f(); }
+  /** Which controls are on screen: driving or walking, and what can be done right here. */
+  show(drive: boolean, four: boolean, prompts: [string, string][]) {
+    const key = [drive, four, ...prompts.map((p) => p.join())].join('|') + lang; if (key === this.was) return; const flip = !this.was || this.was.startsWith('true') !== drive; this.was = key; const q = this.q; if (flip) { this.clear(); this.tray = false; q.tray.hidden = true; } q.steer.hidden = q.pedals.hidden = q.side.hidden = q.more.hidden = !drive; q.stick.hidden = drive; q.four.hidden = !four;
+    const A: Record<string, Act> = { F: 'use', E: 'talk', I: 'engine' }; q.acts.replaceChildren(...prompts.map(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'act'; b.textContent = t; b.onpointerdown = (e) => { e.preventDefault(); this.I.press(A[k]); }; return b; }));
+  }
+}

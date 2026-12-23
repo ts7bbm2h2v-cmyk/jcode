@@ -1,6 +1,6 @@
 // Player preferences and the garage, kept in the browser when it allows storage.
 import type { Opts } from '../ui/ui.ts';
-export const DEFAULTS: Opts = { lang: 'en', volume: .8, engineVol: .8, worldVol: .8, sens: 1, invert: false, hour: 8.6, flow: 30, weather: 'clear', traffic: 1, people: 1, police: true, bribe: true, hud: true, auto: true, quality: 'high', scale: 1, dyn: true, mirror: true, fps: false, who: 'omer', looks: {}, favs: [] };
+export const DEFAULTS: Opts = { lang: 'en', volume: .8, engineVol: .8, worldVol: .8, sens: 1, invert: false, hour: 8.6, flow: 30, weather: 'clear', traffic: 1, people: 1, police: true, bribe: true, hud: true, auto: true, help: true, quality: 'high', scale: 1, dyn: true, mirror: true, fps: false, who: 'omer', looks: {}, favs: [] };
 export interface Quality { ratio: number; shadows: 'low' | 'medium' | 'high' | 'ultra'; cars: number; people: number; view: number; detail: number; lod: number; lamps: number; props: number; bloom: boolean; }
 export const QUALITY: Record<Opts['quality'], Quality> = {
   low: { ratio: .8, shadows: 'low', cars: 9, people: 9, view: 700, detail: 150, lod: .7, lamps: 2, props: .55, bloom: false },

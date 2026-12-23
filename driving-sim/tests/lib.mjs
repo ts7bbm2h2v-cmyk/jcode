@@ -5,7 +5,7 @@ import { createRequire } from 'module';
 const { chromium } = createRequire('/')('playwright');
 export async function open({ url = process.env.URL || 'http://127.0.0.1:5173/', query = 'q=low', w = 1280, h = 720, webgpu = false, touch = false } = {}) {
   const args = webgpu ? ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--enable-features=Vulkan'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
-  const b = await chromium.launch({ args }), ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch }), p = await ctx.newPage(), errors = [], seen = new Set();
+  const b = await chromium.launch({ args }), ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, deviceScaleFactor: +process.env.DPR || 1 }), p = await ctx.newPage(), errors = [], seen = new Set();
   p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || (m.type() === 'warning' && !/GL Driver Message|WebGPU is not available|No available adapters/.test(t))) { if (!seen.has(t.slice(0, 120))) { seen.add(t.slice(0, 120)); errors.push(m.type() + ': ' + t.slice(0, 500)); } } });
   p.on('pageerror', (e) => errors.push('PAGEERROR ' + (e.stack || e.message).slice(0, 700)));
   await p.goto(url + (query ? '?' + query : '')); for (let i = 0; ; i++) { if (await p.evaluate(() => !!(window.K && window.K.ready)).catch(() => false)) break; if (i > 360) { errors.push('not ready: ' + await p.evaluate(() => document.body.innerText.slice(0, 300))); break; } await new Promise((r) => setTimeout(r, 250)); } // no waitForFunction: a page policy without eval blocks it

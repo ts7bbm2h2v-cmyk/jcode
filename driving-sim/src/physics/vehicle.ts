@@ -7,9 +7,10 @@ import type { VehicleSpec } from '../vehicles/specs.ts';
 
 export const SURFACES: Record<string, { mu: number; lat: number; roll: number; wet: number }> = {
   asphalt: { mu: 1, lat: 1, roll: .013, wet: 1 }, oldAsphalt: { mu: .95, lat: .94, roll: .016, wet: 1 },
-  dirt: { mu: .74, lat: .68, roll: .026, wet: .7 }, sand: { mu: .6, lat: .52, roll: .062, wet: .3 }, paving: { mu: .9, lat: .88, roll: .016, wet: 1 },
+  // Khartoum's verges and open lots are packed sand over silt, not dunes: they grip well once rolling and only drag a little.
+  dirt: { mu: .84, lat: .84, roll: .020, wet: .7 }, sand: { mu: .76, lat: .78, roll: .030, wet: .3 }, paving: { mu: .9, lat: .88, roll: .016, wet: 1 },
 };
-export interface DriveInput { throttle: number; brake: number; steer: number; handbrake: boolean; }
+export interface DriveInput { throttle: number; brake: number; steer: number; handbrake: boolean; /** Steering help: keep the front tyres near their best angle and catch slides. */ help?: boolean; }
 export interface DriveEnv { surfaceAt(x: number, z: number): string; heightAt(x: number, z: number): number; wetness: number; }
 export type DriveMode = '2H' | '4H' | '4HLc' | '4LLc';
 // Jolt applies anti-roll bar stiffness per step, not per second: a value in N/m must be divided by 60.
@@ -23,8 +24,8 @@ export class Vehicle {
   accel = new THREE.Vector3(); steer = 0; steerAngle = 0; damage = { engine: 0, steer: 0, front: 0, rear: 0, left: 0, right: 0, tyres: [0, 0, 0, 0] };
   onImpact: ((dv: number, local: THREE.Vector3) => void) | null = null; odo = 0; fuelUse = 0;
   pos = new THREE.Vector3(); quat = new THREE.Quaternion(); vel = new THREE.Vector3(); ang = new THREE.Vector3();
-  load = [0, 0, 0, 0]; private shiftT = 0; private shiftTo = 0; private abs = [1, 1, 1, 1]; private brakeT = [0, 0, 0, 0]; private key: string[] = []; private spin: number[]; private susp: number[]; private prev: any; private imp: any; private lastV = new THREE.Vector3(); private settle = 30;
-  private v = new THREE.Vector3(); private q = new THREE.Quaternion(); private revHold = 0; hub: number;
+  ease = 1; load = [0, 0, 0, 0]; use = [0, 0, 0, 0]; private shiftT = 0; private shiftTo = 0; private abs = [1, 1, 1, 1]; private brakeT = [0, 0, 0, 0]; private key: string[] = []; private spin: number[]; private susp: number[]; private prev: any; private imp: any; private lastV = new THREE.Vector3(); private settle = 30;
+  private ang2 = new THREE.Vector3(); private v = new THREE.Vector3(); private q = new THREE.Quaternion(); private revHold = 0; hub: number;
 
   constructor(world: any, spec: VehicleSpec, at: { x: number; y: number; z: number }, yaw: number) {
     this.world = world; this.spec = spec; const J = this.Jolt = world.Jolt, s = spec;
@@ -83,14 +84,14 @@ export class Vehicle {
   }
   private read() { const p = this.body.GetPosition(), q = this.body.GetRotation(); this.pos.set(p.GetX(), p.GetY(), p.GetZ()); this.quat.set(q.GetX(), q.GetY(), q.GetZ(), q.GetW()); }
   private push(x: number, y: number, z: number) { this.imp.Set(x, y, z); this.world.bodyInterface.AddImpulse(this.id, this.imp); }
-  private tyre(i: number, name: string, wet: number, load: number, hb: boolean) {
-    const f = SURFACES[name] || SURFACES.asphalt, s = this.spec, wq = Math.round(wet * f.wet * 4) / 4, lq = Math.round(Math.min(2.2, load) * 5) / 5, flat = this.damage.tyres[i] > .8, key = name + wq + '|' + lq + hb + flat; if (this.key[i] === key) return; this.key[i] = key;
+  private tyre(i: number, name: string, wet: number, load: number, hb: boolean, use = 0) {
+    const f = SURFACES[name] || SURFACES.asphalt, s = this.spec, wq = Math.round(wet * f.wet * 4) / 4, lq = Math.round(Math.min(2.2, load) * 5) / 5, flat = this.damage.tyres[i] > .8, uq = Math.round(use * 8) / 8, key = name + wq + '|' + lq + hb + flat + uq; if (this.key[i] === key) return; this.key[i] = key;
     const J = this.Jolt, w = J.castObject(this.constraint.GetWheel(i).GetSettings(), J.WheelSettingsWV);
     // grip falls as load rises (tyre load sensitivity): this is what makes weight transfer cost grip
-    const ls = 1 - .13 * (lq - 1), loose = name === 'sand' || name === 'dirt', mu = s.grip * f.mu * ls * (1 - .3 * wq) * (flat ? .6 : 1), ml = s.gripLat * f.lat * ls * (1 - .3 * wq) * (flat ? .55 : 1) * (hb ? .72 : 1), sq = (v: number) => v * v; // Jolt takes sqrt(tyre * ground)
+    const ls = 1 - .13 * (lq - 1), loose = name === 'sand' || name === 'dirt', mu = s.grip * f.mu * ls * (1 - .3 * wq) * (flat ? .6 : 1), ml = s.gripLat * f.lat * ls * (1 - .3 * wq) * (flat ? .55 : 1) * (hb ? .72 : 1) * Math.max(.6, Math.sqrt(1 - .7 * uq * uq)) * (this.wheels[i].z > 0 ? .95 : 1), sq = (v: number) => v * v; // Jolt takes sqrt(tyre * ground)
     const A = w.mLongitudinalFriction, B = w.mLateralFriction; A.Clear(); B.Clear();
-    for (const [x, y] of loose ? [[0, 0], [.05, .5], [.18, .92], [.45, 1], [1, 1]] : [[0, 0], [.04, .72], [.1, 1], [.22, .93], [1, .78]]) A.AddPoint(x, sq(y * mu));
-    for (const [x, y] of loose ? [[0, 0], [4, .5], [12, .9], [25, 1], [90, .95]] : [[0, 0], [2, .46], [5, .86], [8.5, 1], [16, .93], [40, .76], [90, .7]]) B.AddPoint(x, sq(y * ml));
+    for (const [x, y] of loose ? [[0, 0], [.05, .62], [.14, .95], [.35, 1], [1, .97]] : [[0, 0], [.04, .72], [.1, 1], [.22, .93], [1, .78]]) A.AddPoint(x, sq(y * mu));
+    for (const [x, y] of loose ? [[0, 0], [2.5, .46], [6, .84], [11, 1], [24, .97], [90, .84]] : [[0, 0], [2, .46], [5, .86], [8.5, 1], [16, .93], [40, .76], [90, .7]]) B.AddPoint(x, sq(y * ml));
   }
   private gearbox(dt: number, th: number) {
     const s = this.spec, t = this.ctl.GetTransmission(), e = this.ctl.GetEngine(), v = Math.abs(this.fwd), low = this.mode === '4LLc' ? s.lowRange || 1 : 1;
@@ -114,10 +115,16 @@ export class Vehicle {
     const dv = this.v.subVectors(this.vel, this.lastV); this.q.copy(this.quat).invert(); dv.applyQuaternion(this.q); this.accel.lerp(this.v.clone().divideScalar(dt), .12);
     if (this.settle > 0) this.settle--; else { const h = Math.hypot(dv.x, dv.z), lim = 1.0; if (h > lim || dv.y > 2.6 || dv.y < -1.2) this.hit(Math.max(h, Math.abs(dv.y) * .7), dv.clone()); }
     this.lastV.copy(this.vel); const f = this.v.set(0, 0, 1).applyQuaternion(this.quat); this.fwd = this.vel.dot(f); this.speed = Math.hypot(this.vel.x, this.vel.z); this.odo += Math.abs(this.fwd) * dt;
-    // steering: hand speed limit, less lock at speed, pull from bent steering
-    const lockAt = 1 / (1 + (this.speed / 17) ** 2 * .9), target = THREE.MathUtils.clamp(inp.steer * Math.max(lockAt, .09) + this.damage.steer * .05, -1, 1), rate = (this.speed < 4 ? 1.9 : 2.6) * dt; this.steer += THREE.MathUtils.clamp(target - this.steer, -rate, rate); this.steerAngle = this.steer * s.steerLock * Math.PI / 180;
+    // Steering: hand speed limit, less lock at speed. Bent steering turns slower but never pulls to one side.
+    const lockAt = 1 / (1 + (this.speed / 17) ** 2 * .9), lock = s.steerLock * Math.PI / 180; let target = THREE.MathUtils.clamp(inp.steer * Math.max(lockAt, .09), -1, 1);
+    // Steering help. The front axle travels at angle b to the car; a tyre bites best a few degrees either side of that.
+    // Past it the wheel only ploughs, and in a slide the same limit turns the wheels into the skid by itself.
+    if (inp.help && this.fwd > 3 && !this.airborne) { const l = this.q.copy(this.quat).invert() && this.ang2.copy(this.vel).applyQuaternion(this.q), b = -Math.atan2(l.x + this.ang.y * this.wheels[0].z, Math.max(1, l.z)), a = (this.surf[0] === 'sand' || this.surf[0] === 'dirt' ? .19 : .14) + .10 * Math.max(0, 1 - this.fwd / 9), k = Math.min(1, (this.fwd - 3) / 3), tip = Math.atan(s.wheelbase * (s.three ? .5 : .8) * G * s.trackR / 2 / s.comHeight / Math.max(1, this.fwd * this.fwd)), t = THREE.MathUtils.clamp(THREE.MathUtils.clamp(target * lock, -tip, tip), b - a, b + a) / lock; target = THREE.MathUtils.clamp(target + (t - target) * k, -1, 1); }
+    // Tail stepping out under power: do what a driver's right foot does and ease off until it grips again.
+    if (inp.help && this.fwd > 2.5) { const l = this.ang2.copy(this.vel).applyQuaternion(this.q.copy(this.quat).invert()), r = Math.abs(Math.atan2(l.x + this.ang.y * this.wheels[this.wheels.length - 1].z, Math.max(1, l.z))) - (this.surf[2] === 'sand' || this.surf[2] === 'dirt' ? .13 : .09); this.ease += ((r > 0 ? Math.max(.1, 1 - r * 9) : 1) - this.ease) * (r > 0 ? .35 : .06); } else this.ease = 1;
+    const rate = (this.speed < 4 ? 1.9 : 2.6) * (Math.sign(target - this.steer) !== Math.sign(this.steer) ? 1.7 : 1) * (1 - .45 * Math.abs(this.damage.steer)) * dt; this.steer += THREE.MathUtils.clamp(target - this.steer, -rate, rate); this.steerAngle = this.steer * s.steerLock * Math.PI / 180;
     // pedals: the brake reverses once stopped, the accelerator goes back to drive
-    let th = inp.throttle, br = inp.brake; if (this.engineOn && !this.manual) {
+    let th = inp.throttle * this.ease, br = inp.brake; if (this.engineOn && !this.manual) {
       if (this.selector === 'P' && (th > .05 || br > .05)) this.selector = 'D';
       if (this.selector === 'D' && br > .1 && this.fwd < .25) { this.revHold += dt; if (this.revHold > .32) { this.selector = 'R'; this.gear = 1; } } else if (this.selector === 'R' && th > .1 && this.fwd > -.25) { this.revHold += dt; if (this.revHold > .18) this.selector = 'D'; } else this.revHold = 0;
     }
@@ -127,7 +134,8 @@ export class Vehicle {
     for (let i = 0; i < this.wheels.length; i++) {
       const w = this.wheels[i], jw = this.Jolt.castObject(this.constraint.GetWheel(i), this.Jolt.WheelWV), o = this.susp[i], L = jw.GetSuspensionLength(); this.susp[i] = L; this.compressV[i] = (o - L) / dt; this.compress[i] = (.32 - L) / s.travel; this.contact[i] = jw.HasContact();
       this.v.set(w.x, 0, w.z).applyQuaternion(this.quat); const nm = env.surfaceAt(this.pos.x + this.v.x, this.pos.z + this.v.z); this.surf[i] = nm; const N = this.contact[i] ? jw.GetSuspensionLambda() / dt : 0; this.load[i] += (N - this.load[i]) * .5; load += N; if (this.contact[i]) { grounded++; roll += SURFACES[nm].roll; }
-      this.slip[i] = this.contact[i] ? jw.mLongitudinalSlip : 0; this.slipLat[i] = this.contact[i] ? jw.mLateralSlip : 0; this.tyre(i, nm, env.wetness, N / (m * G / this.wheels.length), inp.handbrake && w.hb);
+      this.slip[i] = this.contact[i] ? jw.mLongitudinalSlip : 0; this.slipLat[i] = this.contact[i] ? jw.mLateralSlip : 0; // A tyre shares its grip between pulling and turning; the solver treats them separately, so take the pull off the cornering grip.
+      const u = N > 50 ? Math.min(1, Math.abs(jw.GetLongitudinalLambda()) / dt / (N * s.grip * SURFACES[nm].mu)) : 0; this.use[i] += (u - this.use[i]) * .25; this.tyre(i, nm, env.wetness, N / (m * G / this.wheels.length), inp.handbrake && w.hb, this.use[i]);
       const wv = jw.GetAngularVelocity(); this.spin[i] += (inp.handbrake && w.hb ? 0 : wv) * dt;
     }
     this.airborne = grounded === 0; this.gearbox(dt, th);
