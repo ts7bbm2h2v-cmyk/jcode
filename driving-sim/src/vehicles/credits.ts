@@ -1,0 +1,12 @@
+// Where the vehicle and palm models come from. All are Creative Commons Attribution 4.0 (CC BY 4.0) from Sketchfab.
+// Changed for this game: resized to the real dimensions, repainted, simplified, doors, glass and lamps separated (tools/cars.ts).
+export const CREDITS: [string, string, string][] = [
+  ['bec38f586d9349ee9c1f295b6f5569cb', 'Mitsubishi Pajero 4WD', 'rileylane'], ['d0446309fff44ac2854901b0364e4529', 'land cruiser del primo con cocacolas 2', 'EmanuelRestrepoVelez'], ['bd5e4f12dd9e4bd29224451e61ba5fa1', 'Nissan Patrol LE', 'AkaIntensity'], ['501c2fa5bd1a4ecd822365fa7daa8019', 'Hilux-like pick-up truck', 'matisosanimation'], ['961a60e7718e4b97822a9c32623bca01', 'Toyota Hilux 2015', '3DDomino'],
+  ['ca1962844c344c048d5dd90d5750a610', 'Generic Japan pickup', 'DanielZhabotinsky'], ['7fd6e15785fa4aa9bfd6e31eb7c97ba6', 'Generic sedan 2010', 'DanielZhabotinsky'], ['5c17c582ef9549798f694b660feea42a', "Japanese sedan '86", 'DanielZhabotinsky'], ['6699e40b2cab442f9557e19c7d2ea5f6', 'TOYOTA COROLLA 90', 'kmbawuazo'], ['2b30faa611e64177a94a69098d27d1fb', 'Toyota Corolla (KE80)', 'remtromol'],
+  ['a674e2781f874edf90b35ac93a72b011', 'Nissan V16 Taxi Mexico', 'mauricioreyescon'], ['87208c2766804afea1466d9253d8a2f3', 'Mazda 3 Sedan', 'Bandit.545'], ['ecc53b9371604782b23d3056556f9080', 'Hyundai Accent 5 doors 2005', 'hedgedog'], ['7b23a6f6c4494647ae613963d21da89f', 'Nissan Micra', 'Atlasmodels'], ['bb0b919780374dc2b190af711e3201d7', 'Toyota Hiace 1982', 'raedalmaharmah6'],
+  ['2b58376d6aaf4641adf30d4c9044de74', 'Mitsubishi Fuso Canter', 'raedalmaharmah6'], ['29931659dfe84909a226a625cf5a8f75', 'Isuzu FFR', 'mekanismo'], ['5c0007c0c6ed4d298b8c80646efa09d2', 'Suzuki Carry Minivan', 'ProPolyModels'], ['a1a4bc64ec224ba18208829f36a8d47d', 'Etalon A079 bus', 'dzhusione'], ['14fe03d792914d51b6c6250b393c44fd', 'Generic Town Bus', 'own.guest'],
+  ['22f4f16b3d30497b827b74c5a2931099', 'Tuk Tuk', 'hariharan.htmfx'], ['11acf710e6c149daa8d6fb8cdc5d087f', 'Date Palm', 'evolveduk'], ['c91d8ccd724a4628b7dd403bda392f0c', 'Date Palm Pack Lod Sample', 'evolveduk'],
+];
+export const modelUrl = (id: string) => 'https://sketchfab.com/3d-models/' + id;
+/** Vehicles whose body is a similar type, because no free model of the exact one was found. The game says so. */
+export const STAND_IN = new Set('lc200 prado corolla2 camry elantra rio coaster dyna npr hino l200 alto amjad coach'.split(' '));

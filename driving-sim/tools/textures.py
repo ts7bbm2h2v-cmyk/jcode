@@ -1,5 +1,5 @@
 """Original procedural textures: breakup noise, the drawing under the facade atlas (finished with photographs by
-photo_textures.py) and the foliage atlas."""
+photo_textures.py) and the drawn bougainvillea and grass that tools/plants.py puts into the plant sheet."""
 import json, math, sys
 from pathlib import Path
 import numpy as np
@@ -215,7 +215,7 @@ def foliage():
         for k in range(8): nx, ny = px + math.cos(a) * L / 8, py + math.sin(a) * L / 8; d.line([(px, py), (nx, ny)], fill=c + (255,), width=max(1, 6 - k // 2)); px, py = nx, ny; a += r.normal() * .08
     a = np.asarray(im).astype(float); al = a[..., 3:] / 255                                          # bleed colour into the transparent texels
     blur = Image.fromarray((a[..., :3] * al).astype('u1')).filter(ImageFilter.GaussianBlur(8)); bw = Image.fromarray((al[..., 0] * 255).astype('u1')).filter(ImageFilter.GaussianBlur(8)); b = np.asarray(blur, float) / np.maximum(np.asarray(bw, float)[..., None] / 255, .02)
-    rgb = np.where(al > .5, a[..., :3], np.clip(b, 0, 255)); Image.fromarray(np.dstack([rgb, a[..., 3]]).astype('u1')).resize((1024, 1024), Image.LANCZOS).save(OUT / 'foliage.webp', quality=88, method=5)
+    rgb = np.where(al > .5, a[..., :3], np.clip(b, 0, 255)); Image.fromarray(np.dstack([rgb, a[..., 3]]).astype('u1')).resize((1024, 1024), Image.LANCZOS).save(Path('artifacts/tmp/foliage.webp'), quality=88, method=5)
 
 if __name__ == '__main__':
     for f in (noise, foliage):
