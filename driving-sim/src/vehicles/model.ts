@@ -37,3 +37,5 @@ export class VehicleModel {
   lamps(o: { head: number; tail: number; brake: number; left: number; right: number; reverse: number; cabin: number }) { this.data.lampA.set(o.head, o.tail, o.left, o.right); this.data.lampB.set(o.reverse, o.cabin, o.tail, Math.max(o.brake, o.tail * .25)); }
 }
 export const createVehicleModel = (id: string, paint?: number, dirt?: number) => new VehicleModel(id, paint, dirt);
+/** Where the driver's hips and hands go, in the vehicle frame (origin = physics centre of mass). */
+export function driverSeat(m: VehicleModel) { const c = CATALOG[m.id].cockpit, y = -m.spec.comHeight; return { eye: [c.eye[0], c.eye[1] + y, c.eye[2]], wheel: [c.wheel[0], c.wheel[1] + y, c.wheel[2]], r: c.r, tilt: c.tilt, bars: !!c.bars }; }
