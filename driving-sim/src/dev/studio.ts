@@ -1,0 +1,11 @@
+import * as THREE from 'three/webgpu'; import { vec3, positionWorld, texture } from 'three/tsl';
+import { Sky } from '../world/sky.ts'; import { preload, tex } from '../core/shared.ts';
+import { createVehicleModel } from '../vehicles/model.ts';
+const renderer = new THREE.WebGPURenderer({ antialias: true }); await renderer.init(); document.body.appendChild(renderer.domElement); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, .05, 7000); await preload([['noise.png', false, true], ['asphalt_a.jpg', true, true]]); const sky = new Sky(scene, renderer, camera); sky.hour = 9.2; sky.shadows('low');
+const gm = new THREE.MeshStandardNodeMaterial({ roughness: .95 }); gm.colorNode = texture(tex('asphalt_a.jpg', true), positionWorld.xz.div(3)).rgb.mul(vec3(1.8, 1.65, 1.45)); const pl = new THREE.Mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), gm); pl.receiveShadow = true; scene.add(pl);
+let cur: any = null; const K: any = (window as any).K = { THREE, scene, camera, renderer, sky,
+  car(id: string, paint?: number, lod = 0) { if (cur) scene.remove(cur.group); const t = performance.now(); cur = createVehicleModel(id, paint); K.cur = cur; cur.group.position.y = cur.spec.comHeight; cur.rest(); cur.setLod(lod); scene.add(cur.group); let n = 0; cur.group.traverse((o: any) => { if (o.isMesh && o.visible) n += o.geometry.attributes.position.count / 3; }); return [id, Math.round(performance.now() - t) + 'ms', n | 0]; },
+  cam(az: number, el: number, d: number, ty = .8, fov = 32, tz = 0) { camera.fov = fov; camera.updateProjectionMatrix(); const a = az * Math.PI / 180, e = el * Math.PI / 180; camera.position.set(Math.sin(a) * Math.cos(e) * d, ty + Math.sin(e) * d, tz + Math.cos(a) * Math.cos(e) * d); camera.lookAt(0, ty, tz); },
+  eye(x: number, y: number, z: number, yaw: number, pitch: number, fov = 62) { camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(x, y, z); camera.rotation.set(pitch, Math.PI + yaw, 0, 'YXZ'); },
+  frame() { sky.update(0, new THREE.Vector3()); renderer.toneMappingExposure = sky.exposure; renderer.render(scene, camera); } }; K.ready = true;
