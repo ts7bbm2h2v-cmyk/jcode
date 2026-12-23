@@ -23,6 +23,8 @@ export const CATALOG: Record<string, { build: (hi: boolean) => Built; wheel: Whe
   lc200: add(F.lc200, [.23, 'alloy6'], [0xEFEEE9, 0x1C1E21, 0xA6A8A8, 0x8C7F66, 0x2B3A35]), prado: add(F.prado, [.22, 'alloy6'], [0xEDECE6, 0x9DA0A0, 0x24272A, 0xA8977A, 0x3E2527]), patrol: add(F.patrol, [.205, 'alloy6'], [0xEDECE6, 0xC9BB97, 0x8F9496, 0x25382F, 0x6B1F20]), l200: add(F.l200, [.205, 'alloy6'], [0xEBEAE5, 0x9CA1A4, 0x24272B, 0x7A2022, 0x31507A]),
   coaster: add(F.coaster, [.21, 'steelHub'], [0xEFEDE4, 0xE6DEC4, 0xDCE3E6]), dyna: add(F.dyna, [.205, 'steel'], [0xE9E8E2, 0x2F6690, 0xC9C2AC]), npr: add(F.npr, [.21, 'steelHub'], [0xEDECE6, 0xD8CDA6, 0x2E6B9A]), hino: add(F.hino, [.29, 'steelHub'], [0xE8D9A0, 0xEDECE6, 0xA8302A, 0x2D5F8C]), coach: add(F.coach, [.29, 'steelHub'], [0xF1EFE8, 0xE3E8EC, 0xEADFC0]),
   cargotuk: { build: F.cargoTuk.build, wheel: [.11, 'steel'], paints: [0x1E4C8A, 0x9C1D1C, 0xE3A90C, 0x1F5F3C], paint2: 0x222222, cockpit: { wheel: [0, 1.02, .72], r: .30, tilt: .2, dash: [0, 1.137, .782], dw: .19, dh: .071, dt: .12, eye: [0, 1.33, .16], bars: true } } };
+/** Order used in the menus. */
+export const FLEET = 'pajero lc70 lc200 hilux corolla corolla2 camry hiace coaster dyna prado accent elantra rio sunny patrol npr hino l200 alto tuktuk cargotuk amjad taxi coach'.split(' ');
 type G = BufferGeometry;
 export interface Geos { body: G; glass: G; far: [G, G]; farGlass: G; wheel: G[]; wheelL: G[]; doors: { body: G; glass: G; hinge: number[]; side: number }[]; }
 type Raw = { a: [string, Float32Array, number][]; i: Uint32Array | Uint16Array };
