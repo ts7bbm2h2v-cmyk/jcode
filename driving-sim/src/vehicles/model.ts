@@ -17,7 +17,7 @@ export const CATALOG: Record<string, { build: (hi: boolean) => Built; wheel: Whe
   lc70: { build: (h) => buildCar(O.LC70, h), wheel: [.205, 'steelHub'], paints: [0xE9E5D6, 0xCDBE98, 0xDAD8D0, 0x8D7A55], paint2: 0x222222, cockpit: { wheel: [.35, 1.10, .26], r: .20, tilt: .45, dash: [.35, 1.107, .405], dw: .29, dh: .108, dt: .2, eye: [.35, 1.52, -.18] } },
   hiace: { build: (h) => buildCar(O.HIACE, h), wheel: [.19, 'steelHub'], paints: [0xEDECE6, 0xE2DDCB, 0xD7DCE0], paint2: 0x222222, cockpit: { wheel: [.46, 1.10, 1.33], r: .20, tilt: .62, dash: [.46, 1.147, 1.485], dw: .29, dh: .108, dt: .3, eye: [.46, 1.56, .92] } },
   amjad: { build: (h) => buildCar(O.AMJAD, h), wheel: [.155, 'steel'], paints: [0xEBE9E2, 0xD9DEE2, 0xC9D3DA], paint2: 0x222222, cockpit: { wheel: [.32, .95, .95], r: .18, tilt: .62, dash: [.32, .997, 1.085], dw: .27, dh: .10, dt: .3, eye: [.32, 1.36, .60] } },
-  tuktuk: { build: buildTuk, wheel: [.11, 'steel'], paints: [0xE3A90C, 0x1F5F3C, 0x1E4C8A, 0x9C1D1C, 0x24262A], paint2: 0x222222, cockpit: { wheel: [0, 1.02, .72], r: .30, tilt: .2, dash: [0, 1.0, .785], dw: .17, dh: .063, dt: .5, eye: [0, 1.33, .16], bars: true } } };
+  tuktuk: { build: buildTuk, wheel: [.11, 'steel'], paints: [0xE3A90C, 0x1F5F3C, 0x1E4C8A, 0x9C1D1C, 0x24262A], paint2: 0x222222, cockpit: { wheel: [0, 1.02, .72], r: .30, tilt: .2, dash: [0, 1.137, .782], dw: .19, dh: .071, dt: .12, eye: [0, 1.33, .16], bars: true } } };
 type G = THREE.BufferGeometry;
 interface Geos { body: G; glass: G; far: [G, G]; farGlass: G; wheel: G[]; wheelL: G[]; doors: { body: G; glass: G; hinge: number[]; side: number }[]; }
 const cache = new Map<string, Geos>();
