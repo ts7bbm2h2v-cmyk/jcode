@@ -31,6 +31,8 @@ export class Player {
     }
     const T = this.t, d = this.door(c, side), y = this.w.heightAt(d[0], d[1]); void inp; if (T < .35) { c.m.door(di, sm(T / .35)); p.update(dt); return; } const k = 1 - sm((T - .35) / .75), at = seat(), lp = c.m.shell.worldToLocal(new V(d[0], y, d[1])); p.seat = k; g.position.lerpVectors(lp, at, k); g.rotation.set(0, side * 1.2 * (1 - k), 0); p.update(dt); if (T > 1.1) { this.x = d[0]; this.z = d[1]; this.y = y; this.yaw = c.yaw + side * 1.2; this.camYaw = wrap(c.yaw + this.lookYaw); this.camPitch = .12; this.scene.add(g); p.seat = 0; p.grip = null; this.state = 'foot'; this.v = 0; c.player = false; c.ai = null; this.cars.player = null; const e = c.veh; if (e) { e.selector = 'P'; e.engineOn = false; } this.closing = { c, i: di, t: 0 }; this.car = null; this.init = true; this.place(0); this.onExit?.(c); }
   }
+  /** Leaves the car at once (used when the player is moved elsewhere). */
+  abandon() { const c = this.car; if (!c) return; c.m.door(0, 0); c.m.door(1, 0); this.scene.add(this.p.group); this.p.group.rotation.set(0, 0, 0); this.p.seat = 0; this.p.grip = null; this.p.reach = 0; this.state = 'foot'; c.player = false; this.cars.player = null; if (c.veh) { c.veh.selector = 'P'; c.veh.engineOn = false; } this.car = null; this.v = 0; this.onExit?.(c); }
   private closing: { c: Car; i: number; t: number } | null = null;
   private place(dt: number) { this.y += (this.w.heightAt(this.x, this.z) - this.y) * Math.min(1, dt ? dt * 14 : 1); const g = this.p.group; g.position.set(this.x, this.y, this.z); g.rotation.set(0, this.yaw, 0); this.p.speed = this.v; if (dt) this.p.update(dt); }
   update(dt: number, inp: Input) {
