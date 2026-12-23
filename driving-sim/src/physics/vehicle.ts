@@ -60,7 +60,7 @@ export class Vehicle {
       // explicit stiffness: frequency mode sizes the spring from an effective mass that includes roll inertia
       const load = s.mass * (front ? s.comFront : 1 - s.comFront) / (s.three && front ? 1 : 2), k = load * (2 * Math.PI * hz) ** 2; ws.mSuspensionSpring.mMode = J.ESpringMode_StiffnessAndDamping; ws.mSuspensionSpring.mStiffness = k; ws.mSuspensionSpring.mDamping = 2 * zeta * Math.sqrt(k * load); ws.mInertia = .55 * (s.tyreR * 55) * s.tyreR * s.tyreR; ws.mAngularDamping = .08;
       ws.mMaxSteerAngle = w.steer ? s.steerLock * Math.PI / 180 : 0;
-      const total = s.mass * G * s.brakeG * s.tyreR; this.brakeT[i] = ws.mMaxBrakeTorque = s.three ? total * (front ? .24 : .38) : total / 2 * (front ? .72 : .28); ws.mMaxHandBrakeTorque = w.hb ? total * .42 : 0;
+      const total = s.mass * G * s.brakeG * s.tyreR; this.brakeT[i] = ws.mMaxBrakeTorque = s.three ? total * (front ? .42 : .29) : total / 2 * (front ? .72 : .28); ws.mMaxHandBrakeTorque = w.hb ? total * .42 : 0;
       vs.mWheels.push_back(ws);
     });
     const c = new J.WheeledVehicleControllerSettings(), e = c.mEngine; e.mMaxTorque = s.torque * s.efficiency; e.mMinRPM = s.idle; e.mMaxRPM = s.redline; e.mInertia = s.torque * (s.diesel ? .0008 : .0007); e.mAngularDamping = .25;

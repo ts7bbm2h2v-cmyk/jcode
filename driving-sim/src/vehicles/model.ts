@@ -10,7 +10,7 @@ import { reduce, weld } from './lod.ts';
 import { plates } from './plates.ts';
 type Wheel = [number, 'alloy6' | 'alloy5' | 'steel' | 'steelHub'];
 export const CATALOG: Record<string, { build: (hi: boolean) => Built; wheel: Wheel; paints: number[]; paint2: number; cockpit: CockpitDef }> = {
-  pajero: { build: buildPajero, wheel: [.222, 'alloy6'], paints: [0xE9E7E0, 0x8C9196, 0x1D2126, 0x5A1719, 0x23344C, 0x9B8B6A, 0x2C4034], paint2: 0x8d8778, cockpit: { wheel: [.39, .985, .42], r: .19, tilt: .46, dash: [.39, 1.077, .60], dw: .335, dh: .125, dt: .22, eye: [.39, 1.455, -.17] } },
+  pajero: { build: buildPajero, wheel: [.222, 'alloy6'], paints: [0xE9E7E0, 0x8C9196, 0x1D2126, 0x5A1719, 0x23344C, 0x9B8B6A, 0x2C4034], paint2: 0x8d8778, cockpit: { info: [0, 1.0, .5705, .118, .060], wheel: [.39, 1.045, .42], r: .19, tilt: .46, dash: [.39, 1.077, .60], dw: .335, dh: .125, dt: .22, eye: [.39, 1.455, -.17] } },
   corolla: { build: (h) => buildCar(O.COROLLA, h), wheel: [.19, 'alloy5'], paints: [0xE6E5DF, 0xA9ADB0, 0x23262A, 0x7C1D1E, 0xC2B696, 0x3C5066], paint2: 0x222222, cockpit: { wheel: [.36, .80, .36], r: .185, tilt: .42, dash: [.36, .837, .505], dw: .29, dh: .108, dt: .2, eye: [.36, 1.17, -.20] } },
   taxi: { build: (h) => buildCar(O.TAXI, h), wheel: [.175, 'steelHub'], paints: [0xE8B90F], paint2: 0x222222, cockpit: { wheel: [.34, .78, .30], r: .195, tilt: .42, dash: [.34, .807, .425], dw: .29, dh: .108, dt: .2, eye: [.34, 1.13, -.18] } },
   hilux: { build: (h) => buildCar(O.HILUX, h), wheel: [.20, 'alloy6'], paints: [0xEAE9E3, 0x9AA0A3, 0x2A2C2F, 0x6B2022, 0xB8AA86], paint2: 0x222222, cockpit: { wheel: [.36, 1.0, .28], r: .19, tilt: .45, dash: [.36, 1.017, .425], dw: .29, dh: .108, dt: .2, eye: [.36, 1.40, -.10] } },

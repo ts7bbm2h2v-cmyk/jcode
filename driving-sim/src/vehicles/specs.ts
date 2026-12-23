@@ -48,6 +48,6 @@ export const SPECS: Record<string, VehicleSpec> = {
     suspF: [1.45, .28], suspR: [1.7, .26], travel: .15, barF: 5000, barR: 0, steerLock: 38, steerRatio: 18, tank: 35, gaugeMax: 140, rpmMax: 7000 },
   tuktuk: { id: 'tuktuk', en: 'Passenger tuk-tuk (raksha)', ar: 'ركشة', mass: 430, length: 2.63, width: 1.3, height: 1.7, wheelbase: 2.0, trackF: 0, trackR: 1.15,
     frontOverhang: .35, comHeight: .52, comFront: .33, tyreR: .205, tyreW: .1, clearance: .17, torque: 17, curve: [[0, .5], [1500, .75], [3000, .95], [4000, 1], [5000, .92], [6000, .7]], idle: 1100, redline: 5800, shiftUp: 5200, diesel: false, cylinders: 1,
-    gears: [5.0, 2.9, 1.85, 1.25], reverse: 5.5, final: 4.12, auto: false, efficiency: .8, shiftTime: .4, drive: 'rwd', cdA: 1.0, grip: .7, gripLat: .62, brakeG: .55, abs: false,
+    gears: [5.0, 2.9, 1.85, 1.25], reverse: 5.5, final: 4.12, auto: false, efficiency: .8, shiftTime: .4, drive: 'rwd', cdA: 1.0, grip: .7, gripLat: .62, brakeG: .62, abs: false,
     suspF: [1.7, .3], suspR: [1.9, .28], travel: .11, barF: 0, barR: 1500, steerLock: 40, steerRatio: 3, tank: 8, gaugeMax: 80, rpmMax: 7000, three: true },
 };

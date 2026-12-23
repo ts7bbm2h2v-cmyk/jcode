@@ -131,9 +131,17 @@ def facade():
     cell('shopfront', 0, 2, 2, 1); S.rect(0, 0, 1024, CELL, (60, 60, 62), 0, 90, 160); S.rect(14, 14, 1010, 498, (46, 44, 40), -20, 25)
     for sh in range(4):
         y = 90 + sh * 96; S.rect(24, y, 640, y + 8, (150, 140, 124), -14, 60)
-        x = 28
-        while x < 620: 
-            w = int(r.integers(14, 40)); hh = int(r.integers(34, 78)); S.rect(x, y - hh, min(x + w, 638), y, tuple(int(v) for v in r.integers(60, 235, 3)), -14, 60); x += w + 3
+        x = 30; pal = [(150, 44, 34), (196, 158, 58), (58, 92, 62), (70, 96, 128), (206, 200, 184), (128, 88, 56), (172, 96, 48), (108, 108, 104), (92, 52, 40)]
+        while x < 612:                                       # runs of the same goods: tins, bottles, boxes, sacks
+            kind = int(r.integers(0, 5)); c = pal[int(r.integers(0, len(pal)))]; n = int(r.integers(3, 9)); w = (17, 15, 34, 44, 24)[kind]; hh = (26, 58, 40, 62, 44)[kind]
+            for q in range(n):
+                if x + w > 634: x = 999; break
+                v = int(r.integers(-10, 10)); k = tuple(int(np.clip(t + v, 0, 255)) for t in c); L = (214, 206, 186)
+                if kind == 1: S.rect(x + 1, y - hh + 14, x + w - 1, y, k, -14, 40); S.rect(x + 5, y - hh, x + w - 5, y - hh + 14, k, -14, 40); S.rect(x + 1, y - 30, x + w - 1, y - 14, L, -14, 60)
+                else:
+                    for lv in range(2 if kind in (0, 2) and hh < 42 and r.random() < .6 else 1): S.rect(x + 1, y - hh * (lv + 1), x + w - 1, y - hh * lv - 1, k, -14, 70); S.rect(x + 2, y - hh * (lv + 1) + hh // 3, x + w - 2, y - hh * lv - hh // 3, L, -14, 70)
+                x += w + 1
+            x += int(r.integers(2, 26))
     S.rect(660, 40, 1000, 498, (92, 84, 74), -20, 25); S.rect(690, 300, 990, 470, (150, 120, 88), -16, 60); S.rect(330, 0, 342, CELL, (170, 172, 174), 4, 90, 180); S.rect(650, 0, 662, CELL, (170, 172, 174), 4, 90, 180); S.rect(0, 22, 1024, 34, (170, 172, 174), 4, 90, 180)
     cell('curtain', 2, 2, 2, 1); S.rect(0, 0, 1024, CELL, (150, 154, 156), 4, 80, 170)
     for i in range(4):
