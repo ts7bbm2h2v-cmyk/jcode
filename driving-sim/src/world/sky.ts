@@ -19,7 +19,7 @@ export class Sky {
       const d = normalize(positionLocal).toVar(), c = max(d.dot(U.sun), 0), col = base(d).toVar(), up = max(d.y, 0);
       const p = d.xz.div(up.add(.10)), n = texture(tex('noise.png'), p.mul(.045).add(U.time.mul(.00025))), n2 = texture(tex('noise.png'), p.mul(vec2(.17, .11)).add(U.time.mul(.0004))), cl = smoothstep(float(.80).sub(this.cov.mul(.62)), float(1.04).sub(this.cov.mul(.40)), n.r.mul(.62).add(n2.g.mul(.42))).mul(smoothstep(.015, .20, d.y));
       col.assign(mix(col, this.cloudCol.mul(mix(.72, 1.08, n2.r)).add(U.sunCol.mul(pow(c, 10)).mul(.12)), cl.mul(mix(.55, .97, this.cov))));
-      const st = d.mul(190).floor(), h = hash(st.x.add(st.y.mul(131)).add(st.z.mul(1771)).add(90000)); col.addAssign(vec3(.9, .95, 1).mul(step(.9982, h)).mul(hash(h.mul(7919)).mul(.8)).mul(U.night).mul(smoothstep(.05, .5, d.y)).mul(float(1).sub(cl)));
+      const g = d.mul(170), st = g.floor(), h = hash(st.x.add(st.y.mul(131)).add(st.z.mul(1771)).add(90000)), sf = g.fract().sub(.5).length(); col.addAssign(vec3(.9, .95, 1).mul(step(.9965, h)).mul(smoothstep(.30, .05, sf)).mul(hash(h.mul(7919)).pow(2).mul(1.1).add(.12)).mul(U.night).mul(smoothstep(.05, .5, d.y)).mul(float(1).sub(cl)));
       const md = max(d.dot(this.moon), 0); col.addAssign(vec3(.95, .93, .85).mul(smoothstep(.99985, .99991, md).mul(1.6).add(pow(md, 900).mul(.12))).mul(U.night).mul(float(1).sub(cl.mul(.8))));
       col.addAssign(U.sunCol.mul(smoothstep(.99990, .99996, c)).mul(9).mul(float(1).sub(this.mode)).mul(float(1).sub(cl)));
       const fill = mix(col, vec3(col.dot(vec3(.3, .5, .2))).mul(vec3(1.05, .99, .93)), .55); return mix(col, mix(fill, this.ground, smoothstep(.0, -.06, d.y)), this.mode);
