@@ -46,13 +46,17 @@ export class World {
   track(x: number, z: number) { return this.bi(this.sdU, x, z); }
   /** Potholes: depth in metres at a point (0 = none). */
   hole(x: number, z: number) { let d = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const c = this.holeGrid.get(this.hk(x + a * 4, z + b * 4)); if (!c) continue; for (let k = 0; k < c.length; k += 4) { const r = c[k + 2], q = Math.hypot(x - c[k], z - c[k + 1]) / r; if (q < 1.15) { const e = q > .55 ? Math.max(0, (1.15 - q) / .6) : 1; d = Math.max(d, c[k + 3] * e * e * (3 - 2 * e)); } } } return d; }
+  flat: { p: number[]; y: number; b: number[] }[] = [];
+  addFlat(p: number[], y: number) { const xs = p.filter((_, i) => !(i % 2)), zs = p.filter((_, i) => i % 2); this.flat.push({ p, y, b: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }); }
+  onFlat(x: number, z: number) { for (const f of this.flat) if (x > f.b[0] && z > f.b[1] && x < f.b[2] && z < f.b[3] && inside(f.p, x, z)) return f; return null; }
   heightAt = (x: number, z: number) => {
+    const fl = this.onFlat(x, z); if (fl) return fl.y;
     const p = this.paved(x, z), u = this.track(x, z); let h = (noise2(x / 70, z / 70) - .5) * .5 + (noise2(x / 23 + 9, z / 23) - .5) * .12;
     const as = p < -.25 ? 1 : p > .7 ? 0 : (.7 - p) / .95; h += as * as * (3 - 2 * as) * .11;                                   // asphalt stands proud of the sand
     const loose = 1 - as, wash = u < 0 ? 1 : u > 2 ? .35 : 1 - u * .32; h += loose * wash * ((noise2(x / 2.6, z / 2.6) - .5) * .055 + (noise2(x / .9, z / .9 + 40) - .5) * .018) + as * (noise2(x / 5, z / 5) - .5) * .022;
     if (this.holes.length) h -= this.hole(x, z); const r = this.riverDist(x, z); if (r < 70) { const t = Math.min(1, (70 - r) / 78); h -= t * t * (3 - 2 * t) * 8.5; } return h;
   };
-  surfaceAt = (x: number, z: number) => { const i = Math.floor(x - X0), j = Math.floor(z - Z0); if (i < 0 || j < 0 || i >= W || j >= H) return 'sand'; const p = this.paved(x, z); if (p < .1) return this.qual[j * W + i] > 180 ? 'asphalt' : 'oldAsphalt'; return this.track(x, z) < .5 ? 'dirt' : 'sand'; };
+  surfaceAt = (x: number, z: number) => { const i = Math.floor(x - X0), j = Math.floor(z - Z0); if (i < 0 || j < 0 || i >= W || j >= H) return 'sand'; if (this.onFlat(x, z)) return 'paving'; const p = this.paved(x, z); if (p < .1) return this.qual[j * W + i] > 180 ? 'asphalt' : 'oldAsphalt'; return this.track(x, z) < .5 ? 'dirt' : 'sand'; };
   roadAt(x: number, z: number): Road | null { const i = Math.floor(x - X0), j = Math.floor(z - Z0); if (i < 0 || j < 0 || i >= W || j >= H) return null; const n = this.near[j * W + i]; return n < 0 ? null : this.roads[n]; }
   areaAt(x: number, z: number) { let b = this.areas[0], d = 1e9; for (const a of this.areas) { if ((a[1] === 'Kober' || a[1] === 'Industrial Area') !== x < -45) continue; const e = Math.hypot(a[2] - x, a[3] - z); if (e < d) { d = e; b = a; } } return b; }
   pointOn(r: Road, s: number, lane = 0) { s = Math.max(0, Math.min(r.len, s)); let k = 1; while (k < r.cum.length - 1 && r.cum[k] < s) k++; const L = r.cum[k] - r.cum[k - 1] || 1, t = (s - r.cum[k - 1]) / L, P = r.pts, i = (k - 1) * 2, dx = (P[i + 2] - P[i]) / L, dz = (P[i + 3] - P[i + 1]) / L; return { x: P[i] + dx * t * L - dz * lane, z: P[i + 1] + dz * t * L + dx * lane, dx, dz }; }

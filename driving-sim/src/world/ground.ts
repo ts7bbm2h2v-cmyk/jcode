@@ -18,10 +18,10 @@ export class Ground {
     const suv = P.sub(vec2(X0 - 800, Z0 - 800)).div(vec2(4800, 4100)), sat = texture(tint, suv).rgb, green = texture(veg, suv).r;
     const L = attribute('layer', 'float'), dt = texture(this.detail, fract(P.div(T).add(1e-5))).depth(int(L.add(.5))).toVar(), fade = smoothstep(150, 40, dist);
     // sand
-    const s1 = texture(tex('sand_a.jpg', true), P.div(4)).rgb, s2 = texture(tex('sand_a.jpg', true), P.div(17).add(.3)).rgb; let sand: any = mix(s1, s2, .45).mul(mix(.82, 1.12, nz3.g)); const lum = sat.dot(vec3(.33)); sand = sand.mul(mix(vec3(1), sat.div(max(lum, .05)).mul(mix(.82, 1.12, smoothstep(.15, .75, lum))), .45));
+    const s1 = texture(tex('sand_a.jpg', true), P.div(4)).rgb, s2 = texture(tex('sand_a.jpg', true), P.div(17).add(.3)).rgb, sm = mix(s1, s2, .45); let sand: any = mix(vec3(sm.dot(vec3(.3, .5, .2))).mul(vec3(1.10, .97, .765)), sm, .42).mul(mix(.82, 1.12, nz3.g)); const lum = sat.dot(vec3(.33)); sand = sand.mul(mix(vec3(1), sat.div(max(lum, .05)).mul(mix(.82, 1.12, smoothstep(.15, .75, lum))), .22));
     const crop = smoothstep(.35, .8, green).mul(smoothstep(.3, .55, nz.g.add(nz2.r.mul(.25)))); sand = mix(sand, vec3(.085, .12, .035).mul(mix(.7, 1.3, nz2.g)), crop.mul(.8));
     // packed dirt street: paler wheel lines, darker damp middle
-    const tr = smoothstep(.9, -.9, sdU.add(nz2.r.sub(.5).mul(2.2))), dirt = sand.mul(mix(vec3(.80, .79, .80), vec3(1.05, 1.03, 1), smoothstep(.35, .65, nz2.b.mul(.3).add(nz.r.mul(.7))))); let g: any = mix(sand, dirt, tr.mul(.85));
+    const tr = smoothstep(.9, -.9, sdU.add(nz2.r.sub(.5).mul(2.2))), dirt = sand.mul(mix(vec3(.70, .69, .69), vec3(.94, .93, .92), smoothstep(.35, .65, nz2.b.mul(.3).add(nz.r.mul(.7))))); let g: any = mix(sand, dirt, tr.mul(.85));
     // asphalt, bleached by sun and dust; sand creeps over its broken edge
     const a1 = texture(tex('asphalt_a.jpg', true), P.div(2.7)).rgb, bleach = mix(vec3(1.75, 1.66, 1.55), vec3(1.05, 1.03, 1.02), qual), wheel = smoothstep(.75, .1, abs(abs(lat.sub(2.1)).sub(.78))).mul(.16); let as: any = a1.mul(bleach).mul(mix(.84, 1.14, nz.r)).mul(float(1).sub(wheel)); as = mix(as, sand.mul(.86), nz.g.mul(nz2.r).mul(mix(.55, .22, qual)));
     as = mix(as, vec3(.045, .043, .042), dt.b.mul(fade).mul(.75)); as = mix(as, vec3(.62, .60, .54), dt.g.mul(mix(.5, .85, qual)).mul(smoothstep(.2, .55, nz2.g.add(nz.b.mul(.4)))).mul(fade)); 
@@ -30,7 +30,7 @@ export class Ground {
     const wet = U.wet.mul(mix(float(.55), 1, onP)); m.colorNode = g.mul(mix(1, .52, wet)); const pool = smoothstep(.5, .62, nz.r.add(dt.r.mul(.6)).add(nz2.r.mul(.12)).add(U.wet.mul(.12))).mul(U.wet); m.roughnessNode = mix(mix(float(.96), .82, onP), mix(float(.42), .05, pool), wet);
     // normals: grain from the maps, pothole walls from the detail layer's slope
     const ns = texture(tex('sand_n.jpg'), P.div(4)).xy.sub(.5), na = texture(tex('asphalt_n.jpg'), P.div(2.7)).xy.sub(.5), e = 1 / DN, D = (o) => texture(this.detail, fract(P.div(T).add(1e-5)).add(o)).depth(int(L.add(.5))).r, sl = vec2(D(vec2(e, 0)).sub(D(vec2(-e, 0))), D(vec2(0, e)).sub(D(vec2(0, -e)))).mul(fade).mul(.55);
-    const nn = mix(ns.mul(vec2(1, -1)).mul(1.1), na.mul(vec2(1, -1)).mul(.75), onP).mul(smoothstep(70, 8, dist)).mul(float(1).sub(pool)).add(sl); const gn = varying(attribute('normal')); m.normalNode = transformNormalToView(normalize(vec3(gn.x.add(nn.x), gn.y, gn.z.add(nn.y))));
+    const nn = mix(ns.mul(vec2(1, -1)).mul(1.1), na.mul(vec2(1, -1)).mul(.75), onP).mul(smoothstep(70, 8, dist)).mul(float(1).sub(pool)).add(sl); const gn: any = varying(attribute('normal') as any); m.normalNode = transformNormalToView(normalize(vec3(gn.x.add(nn.x), gn.y, gn.z.add(nn.y))));
     const far = this.mat.clone(); far.colorNode = m.colorNode; far.roughnessNode = m.roughnessNode; far.normalNode = m.normalNode; const sink = Fn(() => { const p = positionLocal.toVar(); const q = max(abs(p.x.sub(this.hole.x)), abs(p.z.sub(this.hole.y))); p.y.subAssign(step(q, this.hole.z).mul(1.6)); return p; }); far.positionNode = sink();
     this.far = new THREE.Mesh(this.farGeo(), far); this.far.receiveShadow = true; this.far.frustumCulled = false; this.group.add(this.far);
   }

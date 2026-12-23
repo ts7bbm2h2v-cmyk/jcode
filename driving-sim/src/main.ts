@@ -1,0 +1,17 @@
+import '@fontsource/cairo/arabic-700.css';
+import '@fontsource/cairo/latin-700.css';
+import * as THREE from 'three/webgpu';
+import { World } from './world/data.ts';
+import { Ground } from './world/ground.ts';
+import { Sky } from './world/sky.ts';
+import { Buildings } from './world/buildings.ts';
+import { buildMosque, APRON, APRON_Y } from './world/mosque.ts';
+import { Props } from './world/props.ts';
+import { U, preload } from './core/shared.ts';
+const q = new URLSearchParams(location.search);
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: q.has('gl') }); await renderer.init(); document.body.appendChild(renderer.domElement); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1, 7000);
+await preload([['noise.png', false, true], ['sand_a.jpg', true, true], ['sand_n.jpg', false, true], ['asphalt_a.jpg', true, true], ['asphalt_n.jpg', false, true], ['plaster_n.jpg', false, true], ['brick_a.jpg', true, true], ['brick_n.jpg', false, true], ['paving_a.jpg', true, true], ['paving_n.jpg', false, true], ['facade_a.jpg', true, false], ['facade_n.jpg', false, false], ['facade_o.jpg', false, false], ['foliage.webp', true, false]]);
+await Promise.all([document.fonts.load('700 40px Cairo', 'نور'), document.fonts.load('700 40px Cairo', 'Noor')]); const world = await World.load('./world/', () => {}); world.addFlat(APRON, APRON_Y); const ground = new Ground(world); scene.add(ground.group); const sky = new Sky(scene, renderer, camera); sky.shadows('medium'); const bld = new Buildings(world); scene.add(bld.group); const signTex = (ar: string, en: string) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 250; const g = c.getContext('2d'); g.fillStyle = '#16543c'; g.fillRect(0, 0, 1024, 250); g.strokeStyle = '#d8b45a'; g.lineWidth = 8; g.strokeRect(14, 14, 996, 222); g.fillStyle = '#f6ecd0'; g.textAlign = 'center'; g.direction = 'rtl'; g.font = '700 92px Cairo, sans-serif'; g.fillText(ar, 512, 120); g.direction = 'ltr'; g.font = '700 48px Cairo, sans-serif'; g.fillText(en, 512, 200); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }; const mosque = buildMosque(signTex); scene.add(mosque.group); for (const s of mosque.segs) bld.segs.add(s[0], s[1], s[2], s[3]); const props = new Props(world, bld.segs); scene.add(props.group);
+const K: any = (window as any).K = { THREE, world, ground, sky, bld, props, mosque, scene, camera, renderer, view(x, y, z, tx, ty, tz) { camera.position.set(x, y, z); camera.lookAt(tx, ty, tz); ground.update(x, z, 99); bld.update(x, z, 1e5); props.update(x, z, true); }, frame() { sky.update(0, camera.position); renderer.toneMappingExposure = sky.exposure; renderer.render(scene, camera); }, U };
+K.view(6, 2.2, 30, 40, 2, 22); K.frame(); K.ready = true;
