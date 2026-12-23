@@ -320,9 +320,10 @@ def add(name_en, name_ar, x, z, street, btype, conf, src, notes, period='2018-20
 def street_at(x, z):
     j = rtree.nearest(Point(x, z)); n = roads[j]['name']; return f"{n} / {EN.get(n, '')}" if n else 'unnamed in the source data'
 OV = 'https://overturemaps.org (release 2026-12-16.0)'; OBH = 'https://sites.research.google/gr/open-buildings/temporal/ (June 2020)'
-add('Al-Noor Islamic Complex', 'مجمع النور الإسلامي', 15, -53, street_at(15, -53), 'mosque', 'Verified (location, footprint, height map); Strongly supported (dome and minaret counts); Estimated (minaret positions, colours, facade detail)',
-    [OV, OBH, 'https://www.trcon.com.tr/projectdetails.asp?id=2 (contractor, read through a search summary)', 'https://structurae.net/en/structures/al-noor-mosque'],
-    'Contractor lists 4 cone-headed minarets of 48.15 m, main domes of 11.5 m and 10.75 m, 4 quarter spheres of 11.5 m, 22 domes on different levels, and a later 208 m2 dome over the former plaza. Built 2008-2010. No photograph has been checked yet.')
+add('Al-Noor Islamic Complex', 'مجمع النور الإسلامي', 15, -53, street_at(15, -53), 'mosque', 'Verified (position, ground plan, minaret count and height, south-east side checked against photographs); Estimated (north-west side, ground-floor details)',
+    [OV, OBH] + ['https://www.trcon.com.tr/projectdetails.asp?id=2 (builder: figures and photographs, read 2026-12-23)', 'https://structurae.net/en/structures/al-noor-mosque (listing only)'],
+    "Builder lists 4 cone-headed minarets of 48.15 m, main domes of 11.5 m and 10.75 m, 4 quarter spheres of 11.5 m, 22 smaller domes, and a later 208 m2 dome over the former plaza. Built 2008-2010. Minaret positions, dome heights, windows, canopies, stripes and colours were measured from the day photograph with the minaret height as scale. The model has 25 small domes, following what the photographs show, against 22 in the builder's text. Photographs were used for measuring only and are not included in the game.")
+db[-1]['photographs'] = ['https://www.trcon.com.tr/projeler/al-nourana.jpg (day, from the south-east)', 'https://www.trcon.com.tr/projeler/al-nour1.jpg (night, from the west)', 'https://www.trcon.com.tr/projeler/al-nour2.jpg (copper cladding of the extension dome)']
 for p in places:
     add(p['en'], p['ar'], p['x'], p['z'], street_at(p['x'], p['z']), p['kind'], 'Strongly supported' if p['conf'] >= .7 else 'Estimated', [OV], f"Place record, source confidence {p['conf']}. Building front, colours and opening years are not verified for 2018-2022.")
 for n in names:

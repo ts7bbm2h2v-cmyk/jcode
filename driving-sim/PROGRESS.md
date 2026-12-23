@@ -26,9 +26,10 @@ About page says the same to players.
 
 - **From map data (Microsoft, OpenStreetMap, height data):** street layout and names, building
   footprints and positions, the river, place names.
-- **Mosque:** position, footprint and heights come from data, and the number of domes and
-  minarets from published sources. Minaret positions, windows and colours are estimates,
-  because the photographs could not be opened from this environment.
+- **Mosque:** the plan and position come from map data. Minaret positions, dome heights, windows,
+  canopies, stripes and colours were measured from the builder's own photographs and compared
+  with them from the same camera position, by day and night. The north-west side is assumed to
+  mirror the south-east side, because no photograph shows it.
 - **Estimated:** building heights where data has none, wall colours, trees, road surface.
 - **Made up:** shop interiors and generic shop signs, number plates, potholes, tea stalls, the
   look of smaller mosques, all police behaviour. Police, military and embassy sites from the
@@ -94,6 +95,6 @@ The Pajero's 0–60 is probably quicker than the real diesel. It has not been tu
 ## Next
 
 1. Play it on a real computer and phone; tune quality from measured frame rates.
-2. Replace the mosque's estimated details using photographs.
+2. Check more streets and buildings against photographs.
 3. Give the 17 newer vehicles their own dashboards and opening doors.
 4. Extend the map: Kober and Bahri centre, then the bridges and Khartoum.
